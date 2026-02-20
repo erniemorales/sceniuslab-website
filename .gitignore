@@ -1,4 +1,38 @@
-.DS_Store
+# dependencies
 node_modules/
-.env
+.pnpm-store/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# env files
+.env*.local
+.env.development
+
+# logs
+logs/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# vercel
 .vercel
+
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# stitch staging
+queue/
+
+# lock files from wrong package managers
+package-lock.json
+yarn.lock
