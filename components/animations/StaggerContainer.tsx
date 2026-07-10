@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 interface StaggerContainerProps {
   children: ReactNode;
@@ -16,24 +15,55 @@ export default function StaggerContainer({
   staggerDelay = 0.1,
   delay = 0,
 }: StaggerContainerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+      return; // Already near viewport — no animation
+    }
+
+    // Find all direct StaggerItem children
+    const items = el.querySelectorAll<HTMLElement>(":scope > [data-stagger-item]");
+
+    // Hide all items instantly
+    items.forEach((item) => {
+      item.style.opacity = "0";
+      item.style.transform = "translateY(20px)";
+    });
+
+    // Add staggered transitions in next frame
+    requestAnimationFrame(() => {
+      items.forEach((item, index) => {
+        const itemDelay = delay + index * staggerDelay;
+        item.style.transition = `opacity 0.5s ease-out ${itemDelay}s, transform 0.5s ease-out ${itemDelay}s`;
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          items.forEach((item) => {
+            item.style.opacity = "1";
+            item.style.transform = "none";
+          });
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "-40px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [staggerDelay, delay]);
+
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: staggerDelay,
-            delayChildren: delay,
-          },
-        },
-      }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -45,18 +75,8 @@ export function StaggerItem({
   className?: string;
 }) {
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, ease: "easeOut" },
-        },
-      }}
-      className={className}
-    >
+    <div className={className} data-stagger-item>
       {children}
-    </motion.div>
+    </div>
   );
 }

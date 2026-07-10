@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, Clock, DollarSign } from "lucide-react";
+import { Clock, MessageCircle } from "lucide-react";
 import FadeIn from "@/components/animations/FadeIn";
 import StaggerContainer, { StaggerItem } from "@/components/animations/StaggerContainer";
 import GlowCard from "@/components/animations/GlowCard";
 import PageTransition from "@/components/animations/PageTransition";
+import { SITE } from "@/lib/constants";
 import type { Discipline } from "@/lib/constants";
 
 export default function DisciplinasClient({
@@ -63,10 +64,6 @@ export default function DisciplinasClient({
                   {/* Details */}
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-3 text-sm">
-                      <DollarSign className="w-4 h-4 text-gray-600" />
-                      <span className="text-gray-400">{d.priceRange}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-sm">
                       <Clock className="w-4 h-4 text-gray-600" />
                       <span className="text-gray-400">{d.schedule}</span>
                     </div>
@@ -81,13 +78,14 @@ export default function DisciplinasClient({
 
                   {/* CTA */}
                   <a
-                    href={`${moonspotUrl}/disciplinas/${d.slug}`}
+                    href={`https://wa.me/${SITE.whatsapp.replace("+", "")}?text=${encodeURIComponent(`Hola! Me interesa info sobre ${d.name}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-medium transition-colors"
                     style={{ color: d.color }}
                   >
-                    Ver horarios en Moon Spot <ExternalLink className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4" />
+                    Preguntar por WhatsApp
                   </a>
                 </GlowCard>
               </StaggerItem>

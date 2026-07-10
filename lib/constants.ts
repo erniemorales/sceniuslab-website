@@ -24,7 +24,6 @@ export interface Discipline {
   slug: string;
   name: string;
   description: string;
-  priceRange: string;
   color: string;
   colorClass: string;
   bgClass: string;
@@ -40,7 +39,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "parkour",
     name: "Parkour",
     description: "El arte del desplazamiento. Aprende a moverte por cualquier entorno con fluidez, fuerza y creatividad. Clases para todos los niveles.",
-    priceRange: "$200-350 MXN/clase",
     color: "#8b5cf6",
     colorClass: "text-scenius-400",
     bgClass: "bg-scenius-400/20",
@@ -54,7 +52,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "danza-aerea",
     name: "Danza Aerea",
     description: "Telas, aro y trapecio. Combina fuerza, flexibilidad y expresion artistica mientras desafias la gravedad en cada clase.",
-    priceRange: "$250-375 MXN/clase",
     color: "#f472b6",
     colorClass: "text-pink-400",
     bgClass: "bg-pink-400/20",
@@ -68,7 +65,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "trampolin",
     name: "Trampolin Freestyle",
     description: "Saltos, giros y acrobacias en trampolines profesionales. Desde principiantes hasta atletas avanzados en la Zona de Despegue.",
-    priceRange: "$200-300 MXN/clase",
     color: "#22d3ee",
     colorClass: "text-cyan-400",
     bgClass: "bg-cyan-400/20",
@@ -82,7 +78,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "breaking",
     name: "Breaking",
     description: "La danza urbana original. Toprock, footwork, power moves y freezes. Cultura, ritmo y expresion en cada sesion.",
-    priceRange: "$200-300 MXN/clase",
     color: "#fbbf24",
     colorClass: "text-amber-400",
     bgClass: "bg-amber-400/20",
@@ -96,7 +91,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "pilates",
     name: "Pilates Reformer",
     description: "Fortalecimiento, postura y control corporal con equipos de reformer profesional. Ideal para rehabilitacion y bienestar.",
-    priceRange: "$250-375 MXN/clase",
     color: "#34d399",
     colorClass: "text-emerald-400",
     bgClass: "bg-emerald-400/20",
@@ -110,7 +104,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "yoga",
     name: "Yoga",
     description: "Vinyasa, hatha y restaurativo. Conecta cuerpo, mente y respiracion en un espacio disenado para la calma y el movimiento.",
-    priceRange: "$200-300 MXN/clase",
     color: "#818cf8",
     colorClass: "text-indigo-400",
     bgClass: "bg-indigo-400/20",
@@ -124,7 +117,6 @@ export const DISCIPLINES: Discipline[] = [
     slug: "salsa-cumbia",
     name: "Salsa y Cumbia",
     description: "Baile social, ritmo y comunidad. Noches de practica, clases para principiantes y fiestas de baile cada semana.",
-    priceRange: "$150-250 MXN/clase",
     color: "#fb7185",
     colorClass: "text-rose-400",
     bgClass: "bg-rose-400/20",
@@ -149,7 +141,6 @@ export interface Event {
   tagBgClass: string;
   tagTextClass: string;
   location: string;
-  price: string;
   capacity: string;
 }
 
@@ -166,7 +157,6 @@ export const EVENTS: Event[] = [
     tagBgClass: "bg-scenius-400/10",
     tagTextClass: "text-scenius-400",
     location: "Moon Spot - Zona Centrifuga",
-    price: "Entrada libre",
     capacity: "Abierto",
   },
   {
@@ -181,7 +171,6 @@ export const EVENTS: Event[] = [
     tagBgClass: "bg-rose-400/10",
     tagTextClass: "text-rose-400",
     location: "Moon Spot - Foro Principal",
-    price: "$150 MXN",
     capacity: "60 personas",
   },
   {
@@ -196,7 +185,6 @@ export const EVENTS: Event[] = [
     tagBgClass: "bg-pink-400/10",
     tagTextClass: "text-pink-400",
     location: "Moon Spot - Zona de Despegue",
-    price: "$800 MXN",
     capacity: "15 personas",
   },
   {
@@ -211,7 +199,6 @@ export const EVENTS: Event[] = [
     tagBgClass: "bg-amber-400/10",
     tagTextClass: "text-amber-400",
     location: "Moon Spot - Foro Principal",
-    price: "$100 MXN",
     capacity: "Abierto",
   },
 ];

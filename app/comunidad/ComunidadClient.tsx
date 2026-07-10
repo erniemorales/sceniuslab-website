@@ -106,9 +106,8 @@ export default function ComunidadClient({
                       </div>
                     </div>
 
-                    {/* Price + CTA */}
+                    {/* CTA */}
                     <div className="flex-shrink-0 text-right">
-                      <p className="text-sm font-medium text-white">{event.price}</p>
                       <Link href="/eventos" className={`text-xs ${event.colorClass} mt-1 inline-flex items-center gap-1`}>
                         Ver mas <ArrowRight className="w-3 h-3" />
                       </Link>

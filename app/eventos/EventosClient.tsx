@@ -125,16 +125,15 @@ export default function EventosClient({ events }: { events: Event[] }) {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-white">{event.price}</span>
+                    <div className="flex items-center justify-end">
                       <a
-                        href={`https://wa.me/${SITE.whatsapp.replace("+", "")}?text=Hola! Me interesa el evento: ${event.title}`}
+                        href={`https://wa.me/${SITE.whatsapp.replace("+", "")}?text=${encodeURIComponent(`Hola! Me interesa el evento: ${event.title}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-5 py-2 rounded-full font-medium text-sm transition-all"
                         style={{ backgroundColor: event.color, color: "#070512" }}
                       >
-                        Reservar
+                        Info por WhatsApp
                       </a>
                     </div>
                   </div>

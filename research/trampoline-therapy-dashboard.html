@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moon Spot — Trampoline Therapy & Programming Intelligence Dashboard</title>
+<style>
+  :root {
+    --bg-0: #070512;
+    --bg-1: #0f0a1e;
+    --bg-2: #17112b;
+    --bg-3: #1f1839;
+    --fg: #ece9ff;
+    --fg-dim: #b5afcf;
+    --fg-muted: #7b748f;
+    --violet: #8b5cf6;
+    --violet-deep: #6d28d9;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #f43f5e;
+    --border: rgba(167, 139, 250, 0.18);
+    --border-strong: rgba(167, 139, 250, 0.32);
+    --shadow: 0 10px 40px -15px rgba(124, 58, 237, 0.55);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,0.25), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(236,72,153,0.15), transparent 55%),
+      radial-gradient(1000px 600px at 50% 110%, rgba(6,182,212,0.12), transparent 60%),
+      var(--bg-0);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--violet); text-decoration: none; border-bottom: 1px dotted var(--violet); }
+  a:hover { color: var(--pink); border-color: var(--pink); }
+  code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.85em; }
+
+  /* Language toggle visibility */
+  body:not(.lang-es) .es { display: none !important; }
+  body.lang-es .en { display: none !important; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 28px 120px; }
+
+  /* Language toggle */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    background: var(--bg-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 24px -8px rgba(0,0,0,0.5);
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--fg-dim);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .lang-toggle button.active {
+    background: linear-gradient(135deg, var(--violet), var(--pink));
+    color: #fff;
+  }
+
+  /* Hero */
+  header.hero {
+    padding: 44px 0 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--violet);
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: rgba(124,58,237,0.08);
+  }
+  h1 {
+    font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 18px 0 14px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, #fff 0%, #c4b5fd 40%, #f9a8d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  header.hero p.lede {
+    color: var(--fg-dim);
+    font-size: 17px;
+    max-width: 820px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .stat {
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .stat .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--violet);
+    letter-spacing: -0.01em;
+  }
+  .stat .lbl {
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 4px;
+  }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 28px 0 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    color: var(--fg-dim);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab.active {
+    color: var(--fg);
+    border-color: var(--violet);
+  }
+
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section headers */
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 12px 0 6px;
+  }
+  h2 .sub {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    color: var(--fg);
+  }
+  p.para { color: var(--fg-dim); margin: 8px 0 14px; max-width: 820px; }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 22px;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-right: 6px;
+  }
+  .chip {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--fg-dim);
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--fg); }
+  .chip.active {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--pink) 100%);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .card .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid;
+  }
+  .tag.cat-clinical { color: var(--cyan); border-color: rgba(6,182,212,0.35); background: rgba(6,182,212,0.08); }
+  .tag.cat-community { color: var(--emerald); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.08); }
+  .tag.cat-dance { color: var(--pink); border-color: rgba(236,72,153,0.35); background: rgba(236,72,153,0.08); }
+  .tag.cat-cert { color: var(--amber); border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.08); }
+  .tag.cat-research { color: var(--violet); border-color: rgba(139,92,246,0.35); background: rgba(139,92,246,0.08); }
+  .tag.cat-prevention { color: #c4b5fd; border-color: rgba(196,181,253,0.35); background: rgba(196,181,253,0.08); }
+
+  .tag.ev-strong { color: var(--emerald); border-color: rgba(16,185,129,0.35); }
+  .tag.ev-moderate { color: var(--amber); border-color: rgba(245,158,11,0.35); }
+  .tag.ev-emerging { color: var(--fg-dim); border-color: var(--border); }
+
+  .card h4 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--fg);
+  }
+  .card .meta {
+    font-size: 12px;
+    color: var(--fg-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--fg-dim);
+    flex: 1;
+  }
+  .fit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+  }
+  .fit-label {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .fit-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-3);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .fit-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet), var(--pink));
+    border-radius: 999px;
+  }
+  .fit-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--fg);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* Evidence chart */
+  .chart {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 22px 0;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 240px 1fr 90px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(167,139,250,0.1);
+    font-size: 13.5px;
+  }
+  .bar-row:last-child { border-bottom: none; }
+  .bar-row .name { color: var(--fg); }
+  .bar-track {
+    height: 10px;
+    background: var(--bg-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--violet), var(--pink));
+  }
+  .bar-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-align: right;
+  }
+
+  /* Matrix table */
+  .matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin: 18px 0 28px;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 900px;
+  }
+  table.matrix th, table.matrix td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.matrix thead th {
+    background: var(--bg-2);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-weight: 600;
+  }
+  table.matrix tbody tr:hover { background: rgba(124,58,237,0.04); }
+  table.matrix td.strong { color: var(--fg); font-weight: 600; }
+  table.matrix td.ok { color: var(--emerald); }
+  table.matrix td.warn { color: var(--amber); }
+  table.matrix td.no { color: var(--fg-muted); }
+
+  /* Program cards (tailored recs) */
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .program {
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .program::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--pink), var(--cyan));
+    opacity: 0.7;
+  }
+  .program .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--fg-muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+  .program h4 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+  .program .es-tagline {
+    font-size: 12.5px;
+    color: var(--violet);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .program ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+  }
+  .program ul li {
+    font-size: 13px;
+    color: var(--fg-dim);
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .program ul li::before {
+    content: '▸';
+    color: var(--violet);
+    position: absolute;
+    left: 0;
+  }
+  .program .fmt {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.22);
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin: 8px 0 2px;
+  }
+
+  /* Roadmap */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 18px 0 28px;
+  }
+  .phase {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .phase .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--violet);
+    text-transform: uppercase;
+  }
+  .phase h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+  }
+  .phase ul { list-style: none; padding: 0; }
+  .phase ul li {
+    font-size: 13px;
+    color: var(--fg-dim);
+    padding: 6px 0 6px 18px;
+    position: relative;
+    border-bottom: 1px dashed rgba(167,139,250,0.08);
+  }
+  .phase ul li:last-child { border-bottom: none; }
+  .phase ul li::before {
+    content: '→';
+    color: var(--pink);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* Callouts */
+  .callout {
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(236,72,153,0.08));
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 16px 0 24px;
+  }
+  .callout.warn {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(244,63,94,0.06));
+    border-color: rgba(245,158,11,0.3);
+  }
+  .callout h4 {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 8px;
+  }
+  .callout.warn h4 { color: var(--amber); }
+  .callout p { color: var(--fg-dim); font-size: 14px; margin: 6px 0; }
+
+  /* Tool/workflow cards */
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stack .tool {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .stack .tool .nm {
+    font-weight: 700;
+    color: var(--fg);
+    font-size: 14px;
+  }
+  .stack .tool .ty {
+    font-size: 10.5px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 4px 0 8px;
+  }
+  .stack .tool .ds {
+    font-size: 13px;
+    color: var(--fg-dim);
+  }
+
+  /* Sources */
+  .sources {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .sources h3 {
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 14px;
+  }
+  .sources ul {
+    columns: 2;
+    column-gap: 32px;
+    list-style: none;
+    padding: 0;
+    font-size: 12.5px;
+  }
+  .sources ul li {
+    padding: 3px 0;
+    break-inside: avoid;
+  }
+  .sources ul li a {
+    color: var(--fg-dim);
+    border: none;
+  }
+  .sources ul li a:hover { color: var(--violet); }
+
+  footer.credits {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .roadmap { grid-template-columns: 1fr; }
+    .sources ul { columns: 1; }
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    .bar-row .bar-value { text-align: left; }
+    .lang-toggle { top: 12px; right: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle" role="tablist" aria-label="Language selection">
+  <button data-lang="en" class="active">EN</button>
+  <button data-lang="es">ES</button>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">
+    <span class="en">Research Briefing · Scenius Lab AC · April 2026</span>
+    <span class="es">Briefing de investigación · Scenius Lab AC · Abril 2026</span>
+  </span>
+  <h1>
+    <span class="en">Trampoline Therapy, Movement Medicine & Certification Pathways</span>
+    <span class="es">Terapia de Trampolín, Medicina del Movimiento y Rutas de Certificación</span>
+  </h1>
+  <p class="lede">
+    <span class="en">A global scan of evidence-based trampoline therapies, community wellness formats, dance-movement crossovers, and credentialing paths — assembled to inform Moon Spot's next programming chapter and the incoming psychologist's role as clinical lead, dance educator, and event architect.</span>
+    <span class="es">Un escaneo global de terapias de trampolín basadas en evidencia, formatos de bienestar comunitario, cruces con danza-movimiento y rutas de credencialización — ensamblado para informar el próximo capítulo de programación de Moon Spot y el rol de la psicóloga entrante como líder clínica, educadora en danza y arquitecta de eventos.</span>
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">57</div>
+      <div class="lbl">
+        <span class="en">Years since Eddy Anderson coined "Rebound Therapy" (1969)</span>
+        <span class="es">Años desde que Eddy Anderson acuñó "Rebound Therapy" (1969)</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="num">30+</div>
+      <div class="lbl">
+        <span class="en">Countries running Dance for PD affiliate programs</span>
+        <span class="es">Países con programas afiliados Dance for PD</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="num">2,500+</div>
+      <div class="lbl">
+        <span class="en">Movement educators trained via Mark Morris methodology</span>
+        <span class="es">Educadores de movimiento formados vía metodología Mark Morris</span>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="num">Oct 2024</div>
+      <div class="lbl">
+        <span class="en">FIG formalized para-gymnastics including trampoline</span>
+        <span class="es">FIG formalizó paragimnasia incluyendo trampolín</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="landscape"><span class="en">Landscape</span><span class="es">Panorama</span></button>
+  <button class="tab" data-tab="evidence"><span class="en">Evidence Base</span><span class="es">Evidencia</span></button>
+  <button class="tab" data-tab="programs"><span class="en">Signature Programs</span><span class="es">Programas Insignia</span></button>
+  <button class="tab" data-tab="certification"><span class="en">Certification Paths</span><span class="es">Rutas de Certificación</span></button>
+  <button class="tab" data-tab="partnerships"><span class="en">Research & Partners</span><span class="es">Investigación y Aliados</span></button>
+  <button class="tab" data-tab="workflow"><span class="en">Tooling & Workflow</span><span class="es">Herramientas y Flujo</span></button>
+  <button class="tab" data-tab="roadmap"><span class="en">Roadmap</span><span class="es">Hoja de Ruta</span></button>
+</nav>
+
+<!-- LANDSCAPE -->
+<section class="panel active" id="landscape">
+  <h2>
+    <span class="en">Global Landscape <span class="sub">Programs, methods, and venues worth studying</span></span>
+    <span class="es">Panorama Global <span class="sub">Programas, métodos y espacios dignos de estudio</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">Rebound Therapy was born in 1969 when Eddy Anderson, a former paratrooper turned remedial gymnast and headteacher of Springwell Special Needs School in the UK, began using trampolines to teach children with profound and multiple learning disabilities. The method was formalized in 1972 and now sits inside a broader ecosystem that includes adaptive gymnastics, sensory-friendly open play, dance-movement therapy, somatic movement education, and mindfulness-augmented prevention programs. Filter the cards below to find analogues for each angle Moon Spot could pursue.</span>
+    <span class="es">La Terapia de Rebote nació en 1969 cuando Eddy Anderson, ex paracaidista convertido en gimnasta remedial y director de la Springwell Special Needs School en el Reino Unido, comenzó a usar trampolines para enseñar a niños con discapacidades de aprendizaje profundas y múltiples. El método se formalizó en 1972 y hoy vive dentro de un ecosistema más amplio que incluye gimnasia adaptada, juego abierto sensorialmente amigable, terapia de danza-movimiento, educación somática del movimiento y programas de prevención aumentados con mindfulness. Los filtros abajo permiten explorar análogos para cada ángulo que Moon Spot podría abordar.</span>
+  </p>
+
+  <div class="filters" id="filters">
+    <span class="filter-label"><span class="en">Category</span><span class="es">Categoría</span></span>
+    <button class="chip active" data-filter="all"><span class="en">All</span><span class="es">Todos</span></button>
+    <button class="chip" data-filter="cat-clinical"><span class="en">Clinical</span><span class="es">Clínico</span></button>
+    <button class="chip" data-filter="cat-prevention"><span class="en">Prevention</span><span class="es">Prevención</span></button>
+    <button class="chip" data-filter="cat-dance"><span class="en">Dance/Somatic</span><span class="es">Danza/Somático</span></button>
+    <button class="chip" data-filter="cat-community"><span class="en">Community/Open Play</span><span class="es">Comunidad/Juego Abierto</span></button>
+    <button class="chip" data-filter="cat-cert"><span class="en">Certification</span><span class="es">Certificación</span></button>
+  </div>
+
+  <div class="grid" id="programGrid"></div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="panel" id="evidence">
+  <h2>
+    <span class="en">Evidence Base Snapshot <span class="sub">Peer-reviewed trials and systematic reviews on trampoline-based interventions</span></span>
+    <span class="es">Panorama de Evidencia <span class="sub">Ensayos revisados por pares y revisiones sistemáticas sobre intervenciones con trampolín</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">The research base for trampoline and rebound exercise spans cerebral palsy, Down syndrome, developmental coordination disorder, Parkinson's disease, and broader neurological populations. Evidence strength is represented as a composite of (a) study designs present (RCT, systematic review, scoping review), (b) effect sizes reported, and (c) replication across labs. Sensory integration for autism shows the most mixed signal — the 2022 SenITA RCT in the UK did not find clinical benefit beyond usual care, though individualized performance goals continue to show improvement.</span>
+    <span class="es">La base de investigación para trampolín y ejercicio de rebote cubre parálisis cerebral, síndrome de Down, trastorno del desarrollo de la coordinación, enfermedad de Parkinson y poblaciones neurológicas más amplias. La fuerza de la evidencia se representa como un compuesto de (a) diseños de estudio presentes (ECA, revisión sistemática, revisión panorámica), (b) tamaños de efecto reportados, y (c) replicación entre laboratorios. La integración sensorial para autismo muestra la señal más mixta — el ECA SenITA de 2022 en Reino Unido no encontró beneficio clínico más allá del cuidado usual, aunque los objetivos individualizados sí muestran mejora.</span>
+  </p>
+
+  <div class="chart">
+    <h3 style="margin-top:0">
+      <span class="en">Composite evidence strength by condition</span>
+      <span class="es">Fuerza de evidencia compuesta por condición</span>
+    </h3>
+    <div class="bar-row">
+      <span class="name"><span class="en">Balance & motor in cerebral palsy</span><span class="es">Equilibrio y motor en parálisis cerebral</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+      <span class="bar-value"><span class="en">Strong</span><span class="es">Fuerte</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Postural control in Down syndrome</span><span class="es">Control postural en síndrome de Down</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      <span class="bar-value"><span class="en">Strong</span><span class="es">Fuerte</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Developmental coordination disorder</span><span class="es">Trastorno del desarrollo de la coordinación</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+      <span class="bar-value"><span class="en">Moderate</span><span class="es">Moderada</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Range of motion in Parkinson's</span><span class="es">Rango de movimiento en Parkinson</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+      <span class="bar-value"><span class="en">Moderate</span><span class="es">Moderada</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Mobility in neurological disorders (general)</span><span class="es">Movilidad en trastornos neurológicos (general)</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+      <span class="bar-value"><span class="en">Moderate</span><span class="es">Moderada</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Sensory regulation for autism / ADHD</span><span class="es">Regulación sensorial para autismo / TDAH</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+      <span class="bar-value"><span class="en">Emerging</span><span class="es">Emergente</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Anxiety, stress, and mood</span><span class="es">Ansiedad, estrés y estado de ánimo</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div>
+      <span class="bar-value"><span class="en">Emerging</span><span class="es">Emergente</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Oncology / lymphatic rehabilitation</span><span class="es">Oncología / rehabilitación linfática</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:42%"></div></div>
+      <span class="bar-value"><span class="en">Emerging</span><span class="es">Emergente</span></span>
+    </div>
+    <div class="bar-row">
+      <span class="name"><span class="en">Prevention in families with addiction (children)</span><span class="es">Prevención en familias con adicciones (niños)</span></span>
+      <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+      <span class="bar-value"><span class="en">Strong</span><span class="es">Fuerte</span></span>
+    </div>
+  </div>
+
+  <h3>
+    <span class="en">Key trials to cite when pitching programs</span>
+    <span class="es">Ensayos clave para citar al presentar programas</span>
+  </h3>
+  <div class="grid" id="evidenceGrid"></div>
+
+  <div class="callout warn">
+    <h4>
+      <span class="en">Clinical Caveats to Respect</span>
+      <span class="es">Advertencias Clínicas a Respetar</span>
+    </h4>
+    <p>
+      <span class="en">Rebound and trampoline work carries contraindications (atlantoaxial instability in DS, uncontrolled epilepsy, certain cardiac conditions, recent surgeries, pregnancy in some contexts). Any clinical program must include medical screening, informed consent, and a referral relationship with a rehabilitation physician. The psychologist hire should operate in scope, with co-signed protocols for clinical populations.</span>
+      <span class="es">El trabajo de rebote y trampolín conlleva contraindicaciones (inestabilidad atlantoaxial en síndrome de Down, epilepsia no controlada, ciertas condiciones cardíacas, cirugías recientes, embarazo en algunos contextos). Todo programa clínico debe incluir tamizaje médico, consentimiento informado y una relación de referencia con un médico de rehabilitación. La psicóloga contratada debe operar en su ámbito, con protocolos cofirmados para poblaciones clínicas.</span>
+    </p>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="panel" id="programs">
+  <h2>
+    <span class="en">Signature Programs Designed Around the Hire <span class="sub">Neurodivergence expertise · dance teaching · event planning</span></span>
+    <span class="es">Programas Insignia Diseñados Alrededor de la Contratación <span class="sub">Especialidad en neurodivergencia · enseñanza de danza · planeación de eventos</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">Six program formats built to leverage the psychologist's triple skill set. Each is modeled on an evidence-backed precedent and sized for a 400 m² space with parkour bars, trampolines, and floor zones. Priority order reflects speed-to-launch and alignment with Moon Spot's current infrastructure.</span>
+    <span class="es">Seis formatos de programa construidos para apalancar la triple especialidad de la psicóloga. Cada uno se modela sobre un precedente respaldado por evidencia y se dimensiona para un espacio de 400 m² con barras de parkour, trampolines y zonas de piso. El orden de prioridad refleja la velocidad de lanzamiento y la alineación con la infraestructura actual de Moon Spot.</span>
+  </p>
+
+  <div class="program-grid">
+    <div class="program">
+      <div class="num">01 / <span class="en">FLAGSHIP</span><span class="es">INSIGNIA</span></div>
+      <h4>Rebote Consciente</h4>
+      <div class="es-tagline"><span class="en">Mindful Rebound · 8-week cohort · neurodivergent adults & teens</span><span class="es">Rebote Consciente · cohorte de 8 semanas · adultos y adolescentes neurodivergentes</span></div>
+      <span class="fmt"><span class="en">Closed cohort · 60 min · 2×/week · 8 weeks</span><span class="es">Cohorte cerrada · 60 min · 2×/semana · 8 semanas</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">Direct adaptation of the German Trampoline-Mind model. Each session pairs 20 min of graded trampoline progressions with 20 min of psychoeducation and mindfulness, and 20 min of integration (breath, journaling, peer sharing). Outcome measures: PSS-10, DERS-SF, BRIEF-A.</span>
+        <span class="es">Adaptación directa del modelo alemán Trampoline-Mind. Cada sesión combina 20 min de progresiones graduadas de trampolín con 20 min de psicoeducación y mindfulness, y 20 min de integración (respiración, diario, intercambio entre pares). Medidas de resultado: PSS-10, DERS-SF, BRIEF-A.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: Germany EUDA-recognized prevention program</span><span class="es">Base de evidencia: programa de prevención reconocido por EUDA en Alemania</span></li>
+        <li><span class="en">Staffing: psychologist + one trained rebound practitioner</span><span class="es">Equipo: psicóloga + un practicante de rebote certificado</span></li>
+        <li><span class="en">Revenue model: sliding-scale subscription + grant-subsidized seats</span><span class="es">Modelo de ingresos: suscripción con tarifa escalonada + lugares subsidiados por grants</span></li>
+      </ul>
+    </div>
+
+    <div class="program">
+      <div class="num">02 / <span class="en">FLAGSHIP</span><span class="es">INSIGNIA</span></div>
+      <h4>Moon Flow</h4>
+      <div class="es-tagline"><span class="en">Dance, rebound and expression · DMT-trampoline hybrid sessions</span><span class="es">Danza, rebote y expresión · sesiones híbridas DMT-trampolín</span></div>
+      <span class="fmt"><span class="en">Open class · 75 min · weekly</span><span class="es">Clase abierta · 75 min · semanal</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">A choreographed session alternating floor dance, trampoline interludes, and improvisational circles. Draws on ADTA dance-movement therapy principles and ecstatic dance facilitation. Uses trampoline as a somatic "reset" between expressive phases. Pilot with 12–15 participants.</span>
+        <span class="es">Una sesión coreografiada que alterna danza en piso, interludios de trampolín y círculos de improvisación. Se basa en principios de terapia de danza-movimiento de ADTA y facilitación de danza extática. Usa el trampolín como un "reset" somático entre fases expresivas. Piloto con 12–15 participantes.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: ADTA DMT literature + embodied cognition studies</span><span class="es">Base de evidencia: literatura DMT de ADTA + estudios de cognición corporizada</span></li>
+        <li><span class="en">Staffing: psychologist as primary facilitator</span><span class="es">Equipo: psicóloga como facilitadora principal</span></li>
+        <li><span class="en">Revenue model: per-class tickets + 8-class memberships</span><span class="es">Modelo de ingresos: boletos por clase + membresías de 8 clases</span></li>
+      </ul>
+    </div>
+
+    <div class="program">
+      <div class="num">03 / <span class="en">COMMUNITY</span><span class="es">COMUNIDAD</span></div>
+      <h4>Domingos Sensoriales</h4>
+      <div class="es-tagline"><span class="en">Sensory Sundays · low-stimulus open jump</span><span class="es">Domingos Sensoriales · salto abierto de baja estimulación</span></div>
+      <span class="fmt"><span class="en">Drop-in · 90 min · first & third Sunday monthly</span><span class="es">Entrada libre · 90 min · primer y tercer domingo de cada mes</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">Mirrors Sky Zone Sensory Hours and Rise for Autism jump events: reduced music, dimmer lighting, lower capacity, decompression zone in Recarga de Combustible. Open to families, with staff trained in co-regulation. Free or donation-based to build trust with the neurodivergent community.</span>
+        <span class="es">Refleja las Sensory Hours de Sky Zone y los eventos Rise for Autism: música reducida, iluminación tenue, capacidad menor, zona de descompresión en Recarga de Combustible. Abierto a familias, con staff formado en corregulación. Gratuito o por donación para construir confianza con la comunidad neurodivergente.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: Established format across USA and UK</span><span class="es">Base de evidencia: formato establecido en EE.UU. y Reino Unido</span></li>
+        <li><span class="en">Staffing: psychologist-supervised monitors + one Spotnick-hosted host</span><span class="es">Equipo: monitores supervisados por la psicóloga + una anfitriona con Spotnick</span></li>
+        <li><span class="en">Revenue model: donations · builds membership funnel</span><span class="es">Modelo de ingresos: donativos · construye embudo de membresía</span></li>
+      </ul>
+    </div>
+
+    <div class="program">
+      <div class="num">04 / <span class="en">RESEARCH</span><span class="es">INVESTIGACIÓN</span></div>
+      <h4>Parkinson en Movimiento</h4>
+      <div class="es-tagline"><span class="en">Dance for PD affiliate chapter for CDMX</span><span class="es">Capítulo afiliado de Dance for PD para CDMX</span></div>
+      <span class="fmt"><span class="en">Weekly class + quarterly workshops</span><span class="es">Clase semanal + talleres trimestrales</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">License Mark Morris Dance Group's Dance for PD curriculum — bilingual classes already run in Mexico. Pair with evidence-backed rebound progressions for balance and ROM. Partnership target: Asociación Mexicana de Parkinson, Hospital ABC, Teletón.</span>
+        <span class="es">Licenciar el currículum Dance for PD del Mark Morris Dance Group — ya operan clases bilingües en México. Emparejar con progresiones de rebote respaldadas por evidencia para equilibrio y ROM. Objetivo de alianza: Asociación Mexicana de Parkinson, Hospital ABC, Teletón.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: Dance for PD 30-country network + 2019 rebound RCT</span><span class="es">Base de evidencia: red Dance for PD en 30 países + ECA de rebote 2019</span></li>
+        <li><span class="en">Staffing: psychologist completes Dance for PD teacher training</span><span class="es">Equipo: psicóloga completa formación docente de Dance for PD</span></li>
+        <li><span class="en">Revenue model: hospital referral contracts + private pay</span><span class="es">Modelo de ingresos: contratos de referencia hospitalaria + pago privado</span></li>
+      </ul>
+    </div>
+
+    <div class="program">
+      <div class="num">05 / <span class="en">EVENT</span><span class="es">EVENTO</span></div>
+      <h4>Vuelo Seguro</h4>
+      <div class="es-tagline"><span class="en">Trauma-informed movement for adolescents · Safe Flight</span><span class="es">Movimiento informado por trauma para adolescentes</span></div>
+      <span class="fmt"><span class="en">6-week closed group · 90 min · summer / after-school cycles</span><span class="es">Grupo cerrado de 6 semanas · 90 min · ciclos de verano / extraescolares</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">Draws on somatic experiencing and polyvagal theory: vestibular + proprioceptive input via trampoline supports down-regulation. Integrates principles from Free Your Instinct (UK parkour mental health charity). Partnership with school counselors and CDMX Secretaría de Educación.</span>
+        <span class="es">Se basa en somatic experiencing y teoría polivagal: el input vestibular y propioceptivo del trampolín apoya la desregulación descendente. Integra principios de Free Your Instinct (ONG británica de parkour y salud mental). Alianza con orientadores escolares y la Secretaría de Educación de CDMX.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: Somatic experiencing literature · parkour mental health case studies</span><span class="es">Base de evidencia: literatura de somatic experiencing · estudios de caso de parkour y salud mental</span></li>
+        <li><span class="en">Staffing: psychologist + trauma-informed movement coach</span><span class="es">Equipo: psicóloga + coach de movimiento informado por trauma</span></li>
+        <li><span class="en">Revenue model: grant-funded · targets Fundación Alsea youth bucket</span><span class="es">Modelo de ingresos: financiado por grant · apunta a la bolsa juvenil de Fundación Alsea</span></li>
+      </ul>
+    </div>
+
+    <div class="program">
+      <div class="num">06 / <span class="en">CERTIFICATION</span><span class="es">CERTIFICACIÓN</span></div>
+      <h4>Bootcamp Entrenadores Inclusivos</h4>
+      <div class="es-tagline"><span class="en">Train-the-trainer weekend intensives</span><span class="es">Intensivos de fin de semana para formar formadores</span></div>
+      <span class="fmt"><span class="en">2–3 day intensive · quarterly</span><span class="es">Intensivo de 2–3 días · trimestral</span></span>
+      <p style="color:var(--fg-dim); font-size:13.5px; margin-top:10px;">
+        <span class="en">Host in-house Rebound Therapy Practitioner courses once Moon Spot becomes an accredited ReboundTherapy.org partner. Add Moon Spot-original modules (DMT crossover, Spotnick facilitation, neurodivergent-affirming language). Draws teachers, PTs, OTs, and coaches from across LatAm.</span>
+        <span class="es">Albergar cursos in-house de Practicante de Rebound Therapy una vez que Moon Spot sea socio acreditado de ReboundTherapy.org. Añadir módulos originales de Moon Spot (cruce con DMT, facilitación con Spotnick, lenguaje afirmativo de la neurodivergencia). Atrae docentes, fisioterapeutas, terapeutas ocupacionales y entrenadores de toda LatAm.</span>
+      </p>
+      <ul>
+        <li><span class="en">Evidence base: 20 CPD points per CPD UK · international accreditation</span><span class="es">Base de evidencia: 20 puntos CPD por CPD UK · acreditación internacional</span></li>
+        <li><span class="en">Staffing: UK-trained trainer flown in twice yearly until in-house capacity built</span><span class="es">Equipo: formador entrenado en Reino Unido traído dos veces al año hasta construir capacidad interna</span></li>
+        <li><span class="en">Revenue model: $350–600 USD per seat · 12–20 seats · high-margin</span><span class="es">Modelo de ingresos: 350–600 USD por lugar · 12–20 lugares · alto margen</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>
+      <span class="en">Positioning Logic</span>
+      <span class="es">Lógica de Posicionamiento</span>
+    </h4>
+    <p>
+      <span class="en">Programs 01–03 compound community trust quickly and generate case data. Program 04 creates a medical referral flywheel. Program 05 unlocks grant funding. Program 06 turns Moon Spot into a revenue-generating credentialing hub — the same model Dance for PD uses to sustain Mark Morris Dance Group.</span>
+      <span class="es">Los programas 01–03 acumulan confianza comunitaria rápidamente y generan datos de casos. El programa 04 crea un motor de referencias médicas. El programa 05 desbloquea financiamiento por grants. El programa 06 convierte a Moon Spot en un hub de credencialización generador de ingresos — el mismo modelo que Dance for PD usa para sostener al Mark Morris Dance Group.</span>
+    </p>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section class="panel" id="certification">
+  <h2>
+    <span class="en">Certification Pathways <span class="sub">How to become an accredited training center in Mexico</span></span>
+    <span class="es">Rutas de Certificación <span class="sub">Cómo convertirse en un centro de formación acreditado en México</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">No Mexican regulator owns "rebound therapy" as a scope of practice, which is both the opportunity and the risk. The cleanest path is to layer three credentials: the UK-origin ReboundTherapy.org practitioner course for clinical credibility, a dance-movement therapy track for the psychologist's therapeutic authority, and Mexican sports and health credentials (CONADE, Teletón partnerships, Special Olympics inclusive fitness) for local legitimacy and public-sector access.</span>
+    <span class="es">Ningún regulador mexicano posee la "terapia de rebote" como ámbito de práctica, lo cual es a la vez oportunidad y riesgo. La ruta más limpia consiste en apilar tres credenciales: el curso de practicante de ReboundTherapy.org de origen británico para credibilidad clínica, una pista de terapia de danza-movimiento para la autoridad terapéutica de la psicóloga, y credenciales mexicanas de deporte y salud (CONADE, alianzas con Teletón, Special Olympics Inclusive Fitness) para legitimidad local y acceso al sector público.</span>
+  </p>
+
+  <div class="matrix-wrap">
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th><span class="en">Credential</span><span class="es">Credencial</span></th>
+        <th><span class="en">Body</span><span class="es">Organismo</span></th>
+        <th><span class="en">Format</span><span class="es">Formato</span></th>
+        <th><span class="en">Accreditation</span><span class="es">Acreditación</span></th>
+        <th><span class="en">Moon Spot fit</span><span class="es">Ajuste con Moon Spot</span></th>
+        <th><span class="en">Priority</span><span class="es">Prioridad</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong"><span class="en">Rebound Therapy Practitioner</span><span class="es">Practicante de Rebound Therapy</span></td>
+        <td><span class="en">ReboundTherapy.org (UK, founded 1972)</span><span class="es">ReboundTherapy.org (Reino Unido, fundada en 1972)</span></td>
+        <td><span class="en">In-house 2-day or online · covers Winstrada grades 1–3</span><span class="es">Presencial 2 días o en línea · cubre grados Winstrada 1–3</span></td>
+        <td><span class="en">CPD UK · 20 CPD points · internationally recognized</span><span class="es">CPD UK · 20 puntos CPD · reconocida internacionalmente</span></td>
+        <td class="ok"><span class="en">Core credential · no prerequisites</span><span class="es">Credencial central · sin prerrequisitos</span></td>
+        <td class="strong"><span class="en">P0 — within 3 months</span><span class="es">P0 — antes de 3 meses</span></td>
+      </tr>
+      <tr>
+        <td class="strong">Rebound Plus</td>
+        <td>ReboundTherapy.org</td>
+        <td><span class="en">2-day add-on · Winstrada grades up to 8</span><span class="es">Módulo adicional 2 días · grados Winstrada hasta 8</span></td>
+        <td>CPD UK</td>
+        <td class="ok"><span class="en">Bridges to recreational coaching</span><span class="es">Puente hacia coaching recreativo</span></td>
+        <td><span class="en">P1 — month 6</span><span class="es">P1 — mes 6</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Authority Trampoline Coach</span><span class="es">Entrenador Authority de Trampolín</span></td>
+        <td>ReboundTherapy.org / Authority Sports</td>
+        <td><span class="en">Workshop · Winstrada grades 9–10</span><span class="es">Taller · grados Winstrada 9–10</span></td>
+        <td>CPD UK</td>
+        <td class="warn"><span class="en">Only if moving into competitive side</span><span class="es">Solo si se avanza hacia lo competitivo</span></td>
+        <td><span class="en">P3 — optional</span><span class="es">P3 — opcional</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Rebound Therapy Institute (RTI) membership</span><span class="es">Membresía del Rebound Therapy Institute (RTI)</span></td>
+        <td><span class="en">ReboundTherapy.org network</span><span class="es">Red de ReboundTherapy.org</span></td>
+        <td><span class="en">Post-course membership</span><span class="es">Membresía posterior al curso</span></td>
+        <td><span class="en">International peer network</span><span class="es">Red internacional de pares</span></td>
+        <td class="ok"><span class="en">Positions Moon Spot on LatAm map</span><span class="es">Posiciona a Moon Spot en el mapa LatAm</span></td>
+        <td><span class="en">P0 — automatic with P0</span><span class="es">P0 — automática junto con P0</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Accredited partner / affiliate training center</span><span class="es">Socio acreditado / centro de formación afiliado</span></td>
+        <td><span class="en">ReboundTherapy.org (UK) or Rebound Therapy USA</span><span class="es">ReboundTherapy.org (Reino Unido) o Rebound Therapy USA</span></td>
+        <td><span class="en">Negotiated partnership agreement</span><span class="es">Acuerdo de alianza negociado</span></td>
+        <td><span class="en">Authorized to deliver certified courses</span><span class="es">Autorización para impartir cursos certificados</span></td>
+        <td class="ok"><span class="en">Turns Moon Spot into the LatAm hub</span><span class="es">Convierte a Moon Spot en el hub LatAm</span></td>
+        <td class="strong"><span class="en">P1 — negotiate month 6–12</span><span class="es">P1 — negociar mes 6–12</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Dance for PD teacher training</span><span class="es">Formación docente Dance for PD</span></td>
+        <td><span class="en">Mark Morris Dance Group (US)</span><span class="es">Mark Morris Dance Group (EE.UU.)</span></td>
+        <td><span class="en">Multi-day workshop · online or intensive</span><span class="es">Taller de varios días · en línea o intensivo</span></td>
+        <td><span class="en">Global affiliate program · 30 countries</span><span class="es">Programa global de afiliados · 30 países</span></td>
+        <td class="ok"><span class="en">Direct fit for psychologist-dancer</span><span class="es">Ajuste directo para psicóloga-bailarina</span></td>
+        <td class="strong"><span class="en">P1 — month 4–6</span><span class="es">P1 — mes 4–6</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">R-DMT credential (dance-movement therapist)</span><span class="es">Credencial R-DMT (terapeuta de danza-movimiento)</span></td>
+        <td><span class="en">American Dance Therapy Association</span><span class="es">American Dance Therapy Association</span></td>
+        <td><span class="en">Masters-level or Alternate Route</span><span class="es">Nivel maestría o Ruta Alternativa</span></td>
+        <td><span class="en">ADTA · 59+ years of standards</span><span class="es">ADTA · más de 59 años de estándares</span></td>
+        <td class="warn"><span class="en">Long runway · signals seriousness</span><span class="es">Horizonte largo · señaliza seriedad</span></td>
+        <td><span class="en">P2 — 18–36 months</span><span class="es">P2 — 18–36 meses</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Somatic Movement Educator</span><span class="es">Educador/a en Movimiento Somático</span></td>
+        <td><span class="en">Body-Mind Centering (BMCA) or Feldenkrais Mexico</span><span class="es">Body-Mind Centering (BMCA) o Feldenkrais México</span></td>
+        <td><span class="en">Multi-year program · modular</span><span class="es">Programa multianual · modular</span></td>
+        <td><span class="en">ISMETA-recognized</span><span class="es">Reconocida por ISMETA</span></td>
+        <td class="warn"><span class="en">Deep somatic credibility · slow</span><span class="es">Credibilidad somática profunda · lenta</span></td>
+        <td><span class="en">P2 — parallel track</span><span class="es">P2 — pista paralela</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Special Olympics Inclusive Fitness Trainer</span><span class="es">Entrenador/a Inclusivo Special Olympics</span></td>
+        <td><span class="en">ACE / Special Olympics</span><span class="es">ACE / Special Olympics</span></td>
+        <td><span class="en">Short course · online</span><span class="es">Curso corto · en línea</span></td>
+        <td><span class="en">ACE CEC-accredited</span><span class="es">Acreditado por ACE CEC</span></td>
+        <td class="ok"><span class="en">Quick win · opens access to Olympic-adjacent networks</span><span class="es">Victoria rápida · abre acceso a redes olímpicas adyacentes</span></td>
+        <td><span class="en">P0 — week 2</span><span class="es">P0 — semana 2</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">CONADE ENED coach registration</span><span class="es">Registro de entrenador CONADE ENED</span></td>
+        <td><span class="en">Escuela Nacional de Entrenadores Deportivos (Mexico)</span><span class="es">Escuela Nacional de Entrenadores Deportivos (México)</span></td>
+        <td><span class="en">Sectoral registration · coach-level</span><span class="es">Registro sectorial · nivel entrenador</span></td>
+        <td><span class="en">Mexican federal sports authority</span><span class="es">Autoridad federal deportiva mexicana</span></td>
+        <td class="ok"><span class="en">Unlocks public-sector contracts</span><span class="es">Desbloquea contratos del sector público</span></td>
+        <td><span class="en">P1 — month 6</span><span class="es">P1 — mes 6</span></td>
+      </tr>
+      <tr>
+        <td class="strong"><span class="en">Teletón CRIT collaboration MOU</span><span class="es">MOU de colaboración con Teletón CRIT</span></td>
+        <td><span class="en">Fundación Teletón México</span><span class="es">Fundación Teletón México</span></td>
+        <td><span class="en">Institutional agreement</span><span class="es">Acuerdo institucional</span></td>
+        <td><span class="en">National brand + referral network</span><span class="es">Marca nacional + red de referencias</span></td>
+        <td class="ok"><span class="en">Fastest path to rehab referrals</span><span class="es">Ruta más rápida a referencias de rehabilitación</span></td>
+        <td><span class="en">P1 — month 3–9</span><span class="es">P1 — mes 3–9</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>
+      <span class="en">Becoming an Accredited Training Center — the playbook</span>
+      <span class="es">Convertirse en Centro de Formación Acreditado — el manual</span>
+    </h4>
+    <p>
+      <span class="en">Step 1: Psychologist and one movement coach complete the online Rebound Therapy Practitioner Course (weeks 1–8). Step 2: Host the first in-house open course with a UK-flown trainer, inviting 12 external students (month 4–6). Step 3: Document facility, safety protocols, and CPD compliance; open affiliate conversations with ReboundTherapy.org and Rebound Therapy USA (month 6–12). Step 4: Run 4+ courses as approved host; apply for accredited-partner status (month 12–18).</span>
+      <span class="es">Paso 1: La psicóloga y un coach de movimiento completan el curso en línea de Practicante de Rebound Therapy (semanas 1–8). Paso 2: Albergar el primer curso abierto in-house con un formador traído desde Reino Unido, invitando a 12 estudiantes externos (mes 4–6). Paso 3: Documentar instalaciones, protocolos de seguridad y cumplimiento CPD; abrir conversaciones de afiliación con ReboundTherapy.org y Rebound Therapy USA (mes 6–12). Paso 4: Impartir 4 o más cursos como anfitrión aprobado; solicitar estatus de socio acreditado (mes 12–18).</span>
+    </p>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="panel" id="partnerships">
+  <h2>
+    <span class="en">Research Partners, Grants & Cross-Sector Allies <span class="sub">Where evidence, funding, and credibility live in Mexico</span></span>
+    <span class="es">Aliados de Investigación, Grants y Alianzas Intersectoriales <span class="sub">Dónde viven la evidencia, el financiamiento y la credibilidad en México</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">A credentialed psychologist plus a physical space equipped for movement science is an uncommon combination. The right partners transform Moon Spot from a community gym into a Latin American node for movement-based mental health research, earning the legitimacy needed for grants, insurance reimbursement pathways, and public-sector contracts.</span>
+    <span class="es">Una psicóloga credencializada más un espacio físico equipado para la ciencia del movimiento es una combinación poco común. Los aliados correctos transforman a Moon Spot de un gimnasio comunitario en un nodo latinoamericano para la investigación en salud mental basada en movimiento, ganando la legitimidad necesaria para grants, rutas de reembolso de seguros y contratos del sector público.</span>
+  </p>
+
+  <h3>
+    <span class="en">Academic & clinical partners</span>
+    <span class="es">Aliados académicos y clínicos</span>
+  </h3>
+  <div class="grid">
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research"><span class="en">UNIVERSITY</span><span class="es">UNIVERSIDAD</span></span></div>
+      <h4>UNAM · Facultad de Psicología + DGAPA PAPIIT</h4>
+      <div class="meta"><span class="en">Colonia Universidad · ~20 min drive</span><span class="es">Colonia Universidad · ~20 min en auto</span></div>
+      <p>
+        <span class="en">DGAPA PAPIIT project PAPIIT IN301023 already funds educational-design research in psychology. Approach the Programa de Investigación en Neurodesarrollo and the Laboratorio de Neurociencias Clínicas for pilot collaborations.</span>
+        <span class="es">El proyecto DGAPA PAPIIT IN301023 ya financia investigación en diseño educativo en psicología. Acercarse al Programa de Investigación en Neurodesarrollo y al Laboratorio de Neurociencias Clínicas para colaboraciones piloto.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research"><span class="en">UNIVERSITY</span><span class="es">UNIVERSIDAD</span></span></div>
+      <h4>Universidad Iberoamericana · EQUIDE</h4>
+      <div class="meta">Santa Fe</div>
+      <p>
+        <span class="en">Research Institute for Equitable Development has prior UC MEXUS-CONACYT collaborative grant experience. Strong fit for studies on community mental health and equity-focused interventions.</span>
+        <span class="es">El Instituto de Investigaciones para el Desarrollo con Equidad tiene experiencia previa con grants colaborativos UC MEXUS-CONACYT. Ajuste fuerte para estudios sobre salud mental comunitaria e intervenciones con enfoque de equidad.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research"><span class="en">CLINICAL</span><span class="es">CLÍNICO</span></span></div>
+      <h4>Instituto Nacional de Psiquiatría Ramón de la Fuente Muñiz</h4>
+      <div class="meta">Tlalpan</div>
+      <p>
+        <span class="en">INPRFM has a strong addictions and adolescents track. Natural home for a Trampoline-Mind Mexico study. Gateway to CONAHCYT grant access and federal SSA recognition.</span>
+        <span class="es">El INPRFM tiene una línea fuerte en adicciones y adolescentes. Casa natural para un estudio Trampoline-Mind México. Puerta de entrada al acceso a grants CONAHCYT y al reconocimiento federal SSA.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research"><span class="en">REHAB NGO</span><span class="es">ONG DE REHABILITACIÓN</span></span></div>
+      <h4>Fundación Teletón · CRIT network</h4>
+      <div class="meta"><span class="en">National · State of Mexico flagship</span><span class="es">Nacional · sede insignia Estado de México</span></div>
+      <p>
+        <span class="en">Teletón already operates sports-inclusion programming. Partnership tiers range from referral agreements to co-branded clinics. Their neurodiversity pillar is actively growing.</span>
+        <span class="es">Teletón ya opera programación de inclusión deportiva. Los niveles de alianza van desde acuerdos de referencia hasta clínicas comarca. Su pilar de neurodiversidad crece activamente.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research"><span class="en">UNIVERSITY</span><span class="es">UNIVERSIDAD</span></span></div>
+      <h4>Universidad Anáhuac · Facultad de Psicología</h4>
+      <div class="meta">Huixquilucan</div>
+      <p>
+        <span class="en">Strong clinical-psychology practicum pipeline. Practicum agreement could supply supervised interns to Moon Spot at low cost while building research muscle.</span>
+        <span class="es">Pipeline fuerte de prácticum en psicología clínica. Un acuerdo de prácticum podría proveer practicantes supervisados a Moon Spot a bajo costo mientras se construye músculo de investigación.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-research">ONG</span></div>
+      <h4>Hablemos de Neurodiversidad</h4>
+      <div class="meta"><span class="en">Mexico · online + CDMX</span><span class="es">México · en línea + CDMX</span></div>
+      <p>
+        <span class="en">Practitioner collective that already frames neurodivergence through affirming language. Low-friction ally for webinars, referrals, and co-marketed events.</span>
+        <span class="es">Colectivo de profesionales que ya encuadra la neurodivergencia con lenguaje afirmativo. Aliado de baja fricción para webinars, referencias y eventos comercializados en conjunto.</span>
+      </p>
+    </div>
+  </div>
+
+  <h3>
+    <span class="en">Funding calls and grant instruments</span>
+    <span class="es">Convocatorias e instrumentos de financiamiento</span>
+  </h3>
+  <div class="grid">
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">FOUNDATION</span><span class="es">FUNDACIÓN</span></span><span class="tag ev-moderate"><span class="en">Annual</span><span class="es">Anual</span></span></div>
+      <h4>Fundación Alsea convocatoria anual</h4>
+      <div class="meta"><span class="en">Up to 1M MXN (education/youth) · 4M MXN (food security)</span><span class="es">Hasta 1M MXN (educación/juventud) · 4M MXN (seguridad alimentaria)</span></div>
+      <p>
+        <span class="en">Tracks match Moon Spot's mission: inclusive education, youth employability (18–29), vulnerable communities. Apply in the 2027 cycle with Vuelo Seguro as the flagship proposal.</span>
+        <span class="es">Las líneas coinciden con la misión de Moon Spot: educación inclusiva, empleabilidad juvenil (18–29), comunidades vulnerables. Aplicar en el ciclo 2027 con Vuelo Seguro como propuesta insignia.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">FOUNDATION</span><span class="es">FUNDACIÓN</span></span></div>
+      <h4>Fundación Gonzalo Río Arronte</h4>
+      <div class="meta"><span class="en">Mexican health foundation</span><span class="es">Fundación de salud mexicana</span></div>
+      <p>
+        <span class="en">Historic funder of mental health, adolescents, and addiction-prevention work in Mexico. Natural match for a neurodivergence + trampoline-based mental health proposal.</span>
+        <span class="es">Financiador histórico de trabajo en salud mental, adolescentes y prevención de adicciones en México. Coincidencia natural para una propuesta de neurodivergencia + salud mental basada en trampolín.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">GOVERNMENT</span><span class="es">GOBIERNO</span></span></div>
+      <h4>CONAHCYT — FONDEC / <span class="en">sectoral funds</span><span class="es">fondos sectoriales</span></h4>
+      <div class="meta"><span class="en">Mexican federal research council</span><span class="es">Consejo federal de investigación mexicano</span></div>
+      <p>
+        <span class="en">Access usually requires an academic principal investigator (UNAM, Ibero, INPRFM). Plan to co-sign research protocols with a partner university.</span>
+        <span class="es">El acceso usualmente requiere una investigadora principal académica (UNAM, Ibero, INPRFM). Planear cofirmar protocolos de investigación con una universidad aliada.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">INTERNATIONAL</span><span class="es">INTERNACIONAL</span></span></div>
+      <h4>US Embassy Sports Diplomacy Grants</h4>
+      <div class="meta">Bureau of Educational and Cultural Affairs</div>
+      <p>
+        <span class="en">Prior grants to Mexico funded disability-skills training for coaches (Quintana Roo precedent). Strong fit for a coaches' certification exchange program.</span>
+        <span class="es">Grants previos a México financiaron formación en habilidades de discapacidad para entrenadores (precedente Quintana Roo). Ajuste fuerte para un programa de intercambio de certificación de entrenadores.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">INTERNATIONAL</span><span class="es">INTERNACIONAL</span></span></div>
+      <h4>UNESCO Participation Programme</h4>
+      <div class="meta"><span class="en">Biennial · cultural/educational</span><span class="es">Bienal · cultural/educativa</span></div>
+      <p>
+        <span class="en">Niche but accessible — supports community cultural infrastructure, especially when tied to inclusive education.</span>
+        <span class="es">De nicho pero accesible — apoya infraestructura cultural comunitaria, especialmente cuando se vincula a educación inclusiva.</span>
+      </p>
+    </div>
+    <div class="card">
+      <div class="tag-row"><span class="tag cat-cert"><span class="en">CORPORATE CSR</span><span class="es">RSE CORPORATIVA</span></span></div>
+      <h4>Fundación Starbucks México / <span class="en">Corporate CSR partners</span><span class="es">Aliados RSE corporativos</span></h4>
+      <div class="meta"><span class="en">Alsea group + adjacent</span><span class="es">Grupo Alsea + adyacentes</span></div>
+      <p>
+        <span class="en">Alsea CSR ecosystem (Starbucks, Domino's, Vips) funds children and youth programming. Co-branded event series or youth memberships are a natural fit.</span>
+        <span class="es">El ecosistema RSE de Alsea (Starbucks, Domino's, Vips) financia programación para niños y jóvenes. Series de eventos co-branded o membresías juveniles son un ajuste natural.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>
+      <span class="en">Research Partnership Sequence</span>
+      <span class="es">Secuencia de Alianzas de Investigación</span>
+    </h4>
+    <p>
+      <span class="en">Month 1–3: initiate academic conversations with UNAM Psicología and Ibero EQUIDE (no funding yet). Month 4–6: co-author a pilot protocol for Rebote Consciente with IRB via one of the universities. Month 7–12: submit Alsea and Río Arronte grant applications. Month 12–18: launch the pilot with pre/post measures; publish a white paper as the credential artifact for ReboundTherapy.org partnership and Teletón MOU.</span>
+      <span class="es">Mes 1–3: iniciar conversaciones académicas con UNAM Psicología e Ibero EQUIDE (aún sin financiamiento). Mes 4–6: coescribir un protocolo piloto para Rebote Consciente con aprobación IRB vía una de las universidades. Mes 7–12: enviar solicitudes a Alsea y Río Arronte. Mes 12–18: lanzar el piloto con mediciones pre/post; publicar un white paper como artefacto de credencial para la alianza con ReboundTherapy.org y el MOU con Teletón.</span>
+    </p>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="panel" id="workflow">
+  <h2>
+    <span class="en">Tooling & Workflow Proposals <span class="sub">App builders, MCPs, IDEs, and automation platforms</span></span>
+    <span class="es">Propuestas de Herramientas y Flujo <span class="sub">Constructores de apps, MCPs, IDEs y plataformas de automatización</span></span>
+  </h2>
+  <p class="para">
+    <span class="en">Scenius Lab AC has the advantage of being a small, technical operation with access to modern developer tools. The stack below keeps the psychologist's administrative burden low, the research data clean, and the marketing surface dynamic. All proposed tools integrate with the existing Next.js + Vercel stack described in the project's CLAUDE.md.</span>
+    <span class="es">Scenius Lab AC tiene la ventaja de ser una operación pequeña y técnica con acceso a herramientas modernas de desarrollo. El stack a continuación mantiene baja la carga administrativa de la psicóloga, limpios los datos de investigación y dinámica la superficie de marketing. Todas las herramientas propuestas se integran con el stack existente de Next.js + Vercel descrito en el CLAUDE.md del proyecto.</span>
+  </p>
+
+  <h3>
+    <span class="en">Client and program operations</span>
+    <span class="es">Operaciones de clientes y programas</span>
+  </h3>
+  <div class="stack">
+    <div class="tool">
+      <div class="nm">Cal.com (self-hosted)</div>
+      <div class="ty"><span class="en">Booking · Open Source</span><span class="es">Reservas · Código Abierto</span></div>
+      <div class="ds">
+        <span class="en">Session booking for cohorts and private rebound appointments. Embeds into sceniuslab.com; webhook into n8n for follow-ups.</span>
+        <span class="es">Reserva de sesiones para cohortes y citas privadas de rebote. Se integra en sceniuslab.com; webhook hacia n8n para seguimientos.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">n8n (self-hosted)</div>
+      <div class="ty"><span class="en">Automation · Workflows</span><span class="es">Automatización · Flujos</span></div>
+      <div class="ds">
+        <span class="en">Intake form to CRM, post-session follow-ups, WhatsApp reminders, monthly outcome surveys. Pulls from Cal.com, pushes to Notion and email.</span>
+        <span class="es">Formulario de admisión a CRM, seguimientos post-sesión, recordatorios WhatsApp, encuestas mensuales de resultados. Extrae de Cal.com, empuja a Notion y correo.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Notion + Notion AI</div>
+      <div class="ty"><span class="en">Program CMS + Knowledge</span><span class="es">CMS de Programas + Conocimiento</span></div>
+      <div class="ds">
+        <span class="en">Curriculum library per program, session plans, outcome tracking dashboards. The psychologist authors here; content syncs to the public site via API.</span>
+        <span class="es">Biblioteca de currículum por programa, planes de sesión, dashboards de seguimiento de resultados. La psicóloga redacta aquí; el contenido se sincroniza al sitio público vía API.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Stripe + Mercado Pago</div>
+      <div class="ty"><span class="en">Payments · Dual rails</span><span class="es">Pagos · Doble vía</span></div>
+      <div class="ds">
+        <span class="en">Memberships in MXN (Mercado Pago) for community, USD (Stripe) for international certification seats. Same webhook endpoints.</span>
+        <span class="es">Membresías en MXN (Mercado Pago) para comunidad, USD (Stripe) para lugares de certificación internacionales. Mismos endpoints de webhook.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>
+    <span class="en">Research and evidence</span>
+    <span class="es">Investigación y evidencia</span>
+  </h3>
+  <div class="stack">
+    <div class="tool">
+      <div class="nm">NotebookLM</div>
+      <div class="ty"><span class="en">AI Research</span><span class="es">Investigación IA</span></div>
+      <div class="ds">
+        <span class="en">Private knowledge base of peer-reviewed PDFs and protocols. Ideal for the psychologist to query literature before designing sessions.</span>
+        <span class="es">Base de conocimiento privada de PDFs revisados por pares y protocolos. Ideal para que la psicóloga consulte la literatura antes de diseñar sesiones.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Claude + Google Drive MCP</div>
+      <div class="ty"><span class="en">Research automation</span><span class="es">Automatización de investigación</span></div>
+      <div class="ds">
+        <span class="en">Auto-summarize new literature into a shared Drive folder. Already enabled in the workspace MCP registry.</span>
+        <span class="es">Resumir automáticamente literatura nueva en una carpeta Drive compartida. Ya habilitado en el registro MCP del workspace.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">REDCap / Formbricks</div>
+      <div class="ty"><span class="en">Outcome measures</span><span class="es">Medidas de resultado</span></div>
+      <div class="ds">
+        <span class="en">HIPAA-aware intake and outcome instruments (PSS-10, DERS-SF, DASS-21). REDCap is standard in Mexican research hospitals; Formbricks is lighter and open-source.</span>
+        <span class="es">Instrumentos de admisión y resultado con conciencia HIPAA (PSS-10, DERS-SF, DASS-21). REDCap es estándar en hospitales de investigación mexicanos; Formbricks es más ligero y de código abierto.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm"><span class="en">Allotrope-adjacent data schema</span><span class="es">Esquema de datos tipo Allotrope</span></div>
+      <div class="ty"><span class="en">Instrument data</span><span class="es">Datos de instrumento</span></div>
+      <div class="ds">
+        <span class="en">Even for session logs: adopt a controlled vocabulary now so research outputs map cleanly to publishable datasets later.</span>
+        <span class="es">Incluso para bitácoras de sesión: adoptar un vocabulario controlado desde ahora para que los resultados mapeen limpiamente a datasets publicables después.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>
+    <span class="en">Web and content</span>
+    <span class="es">Web y contenido</span>
+  </h3>
+  <div class="stack">
+    <div class="tool">
+      <div class="nm"><span class="en">Framer or Lovable</span><span class="es">Framer o Lovable</span></div>
+      <div class="ty"><span class="en">Rapid pages · App Builder</span><span class="es">Páginas rápidas · Constructor de apps</span></div>
+      <div class="ds">
+        <span class="en">Landing pages for each program (Rebote Consciente, Moon Flow, Vuelo Seguro) shipped in hours. Export or iframe into Next.js if needed.</span>
+        <span class="es">Landing pages para cada programa (Rebote Consciente, Moon Flow, Vuelo Seguro) lanzadas en horas. Exportar o iframe hacia Next.js si se requiere.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Google Stitch MCP</div>
+      <div class="ty"><span class="en">UI generation</span><span class="es">Generación de UI</span></div>
+      <div class="ds">
+        <span class="en">Already configured in the project (stitch-mcp). Use for the program hub section and certification booking flow.</span>
+        <span class="es">Ya configurado en el proyecto (stitch-mcp). Usar para la sección hub de programas y el flujo de reserva de certificación.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Claude Agent SDK · Cursor / Antigravity</div>
+      <div class="ty"><span class="en">IDE copilot</span><span class="es">Copiloto de IDE</span></div>
+      <div class="ds">
+        <span class="en">Keep the Next.js build velocity high. Treat program-launch tickets as scoped tasks with a "ship by Friday" rhythm.</span>
+        <span class="es">Mantener alta la velocidad de build de Next.js. Tratar los tickets de lanzamiento de programa como tareas acotadas con ritmo de "entrega el viernes".</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Canva + Figma Make</div>
+      <div class="ty"><span class="en">Design</span><span class="es">Diseño</span></div>
+      <div class="ds">
+        <span class="en">Brand-consistent flyers for events. Spotnick illustrations belong here for social cadence.</span>
+        <span class="es">Flyers consistentes con la marca para eventos. Las ilustraciones de Spotnick pertenecen aquí para la cadencia social.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>
+    <span class="en">Events and community</span>
+    <span class="es">Eventos y comunidad</span>
+  </h3>
+  <div class="stack">
+    <div class="tool">
+      <div class="nm">Luma</div>
+      <div class="ty"><span class="en">Event ticketing</span><span class="es">Boletaje de eventos</span></div>
+      <div class="ds">
+        <span class="en">Handles RSVPs, waitlists, multi-date series (Sensory Sundays), and native iCal. Integrates with Stripe and has MX coverage.</span>
+        <span class="es">Maneja RSVPs, listas de espera, series multi-fecha (Domingos Sensoriales) e iCal nativo. Se integra con Stripe y tiene cobertura en MX.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">WhatsApp Business API (Meta Cloud API)</div>
+      <div class="ty"><span class="en">Outreach</span><span class="es">Comunicación</span></div>
+      <div class="ds">
+        <span class="en">Mexican community lives on WhatsApp. Template-based reminders from n8n keep cohorts engaged without hand-sending messages.</span>
+        <span class="es">La comunidad mexicana vive en WhatsApp. Recordatorios por plantilla desde n8n mantienen enganchadas a las cohortes sin enviar mensajes a mano.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Mailchimp o Resend</div>
+      <div class="ty"><span class="en">Newsletter</span><span class="es">Boletín</span></div>
+      <div class="ds">
+        <span class="en">Monthly "cartilla de movimiento" with event calendar, community stories, and invitation to the neurodivergent-affirming community.</span>
+        <span class="es">"Cartilla de movimiento" mensual con calendario de eventos, historias comunitarias e invitación a la comunidad afirmativa de la neurodivergencia.</span>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="nm">Descript / CapCut</div>
+      <div class="ty"><span class="en">Video content</span><span class="es">Contenido de video</span></div>
+      <div class="ds">
+        <span class="en">Session recaps, Spotnick-narrated explainers, and testimonial edits produced in-house by one staff member in an hour or less.</span>
+        <span class="es">Resúmenes de sesión, explicadores narrados por Spotnick y ediciones de testimonios producidos in-house por un miembro del staff en una hora o menos.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="panel" id="roadmap">
+  <h2>
+    <span class="en">Suggested Rollout <span class="sub">6 / 12 / 18-month sequence for the hire and the build</span></span>
+    <span class="es">Rollout Sugerido <span class="sub">Secuencia de 6 / 12 / 18 meses para la contratación y la construcción</span></span>
+  </h2>
+
+  <div class="roadmap">
+    <div class="phase">
+      <div class="when"><span class="en">Phase 01 · months 0–6</span><span class="es">Fase 01 · meses 0–6</span></div>
+      <h5><span class="en">Credential, Pilot, Listen</span><span class="es">Credencializar, Pilotar, Escuchar</span></h5>
+      <ul>
+        <li><span class="en">Psychologist completes Rebound Therapy Practitioner online course</span><span class="es">Psicóloga completa el curso en línea de Practicante de Rebound Therapy</span></li>
+        <li><span class="en">Psychologist completes ACE Special Olympics Inclusive Fitness micro-cert</span><span class="es">Psicóloga completa la micro-certificación ACE Special Olympics Inclusive Fitness</span></li>
+        <li><span class="en">Launch Sensory Sundays as free community trust-builder</span><span class="es">Lanzar Domingos Sensoriales como constructor de confianza comunitaria gratuito</span></li>
+        <li><span class="en">Pilot Rebote Consciente Cohort 01 (12 participants)</span><span class="es">Pilotar Rebote Consciente Cohorte 01 (12 participantes)</span></li>
+        <li><span class="en">Initial conversations with UNAM Psicología, Ibero EQUIDE, Teletón</span><span class="es">Conversaciones iniciales con UNAM Psicología, Ibero EQUIDE, Teletón</span></li>
+        <li><span class="en">Apply for Fundación Alsea 2027 convocatoria (opens Sep 2026)</span><span class="es">Aplicar a la convocatoria Fundación Alsea 2027 (abre sep 2026)</span></li>
+        <li><span class="en">Add discipline preview page to sceniuslab.com (placeholder for moonspotmx.com)</span><span class="es">Añadir página de vista previa de disciplinas a sceniuslab.com (placeholder para moonspotmx.com)</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="when"><span class="en">Phase 02 · months 6–12</span><span class="es">Fase 02 · meses 6–12</span></div>
+      <h5><span class="en">Formalize, Credential, Credentialize</span><span class="es">Formalizar, Acreditar, Credencializar</span></h5>
+      <ul>
+        <li><span class="en">Host first in-house Rebound Therapy open course with UK-flown trainer</span><span class="es">Albergar primer curso abierto in-house de Rebound Therapy con formador traído desde Reino Unido</span></li>
+        <li><span class="en">Complete Dance for PD teacher training · launch Parkinson en Movimiento</span><span class="es">Completar formación docente Dance for PD · lanzar Parkinson en Movimiento</span></li>
+        <li><span class="en">Co-author IRB-approved protocol with partner university</span><span class="es">Coescribir protocolo aprobado por IRB con universidad aliada</span></li>
+        <li><span class="en">Publish pilot Rebote Consciente white paper</span><span class="es">Publicar white paper piloto de Rebote Consciente</span></li>
+        <li><span class="en">Launch Moon Flow as weekly signature class</span><span class="es">Lanzar Moon Flow como clase insignia semanal</span></li>
+        <li><span class="en">Register with CONADE ENED · formalize scope-of-practice documents</span><span class="es">Registrarse ante CONADE ENED · formalizar documentos de ámbito de práctica</span></li>
+        <li><span class="en">Sign preliminary MOU with Fundación Teletón</span><span class="es">Firmar MOU preliminar con Fundación Teletón</span></li>
+        <li><span class="en">Begin conversations for ReboundTherapy.org accredited-partner status</span><span class="es">Iniciar conversaciones para estatus de socio acreditado ReboundTherapy.org</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="when"><span class="en">Phase 03 · months 12–18</span><span class="es">Fase 03 · meses 12–18</span></div>
+      <h5><span class="en">Scale as LatAm Hub</span><span class="es">Escalar como Hub LatAm</span></h5>
+      <ul>
+        <li><span class="en">Launch quarterly Bootcamp Entrenadores Inclusivos (12–20 seats)</span><span class="es">Lanzar Bootcamp Entrenadores Inclusivos trimestral (12–20 lugares)</span></li>
+        <li><span class="en">Become accredited ReboundTherapy.org training partner for LatAm</span><span class="es">Convertirse en socio de formación acreditado ReboundTherapy.org para LatAm</span></li>
+        <li><span class="en">Run second research cohort with validated outcomes</span><span class="es">Correr segunda cohorte de investigación con resultados validados</span></li>
+        <li><span class="en">Apply for CONAHCYT sectoral grant via university partner</span><span class="es">Aplicar a grant sectorial CONAHCYT vía universidad aliada</span></li>
+        <li><span class="en">Launch Vuelo Seguro with 2 CDMX secondary schools</span><span class="es">Lanzar Vuelo Seguro con 2 secundarias de CDMX</span></li>
+        <li><span class="en">Moon Spot branded certification layer (Rebote Consciente method) launched</span><span class="es">Lanzar capa de certificación con marca Moon Spot (método Rebote Consciente)</span></li>
+        <li><span class="en">moonspotmx.com released with academy features · cross-linked</span><span class="es">moonspotmx.com publicado con funciones de academia · enlazado cruzado</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>
+      <span class="en">Single Decision Gate</span>
+      <span class="es">Puerta de Decisión Única</span>
+    </h4>
+    <p>
+      <span class="en">Everything hinges on whether the psychologist commits to the UK-origin rebound practitioner credential in the first 90 days. That course unlocks the Rebound Therapy Institute membership, accredited-partner conversations, and a defensible clinical scope for neurodivergence work. Without it, Moon Spot remains a well-intentioned space; with it, Moon Spot becomes the first certified rebound therapy center in Latin America — a positional advantage no competitor can match in the next 24 months.</span>
+      <span class="es">Todo depende de si la psicóloga se compromete con la credencial británica de practicante de rebote en los primeros 90 días. Ese curso desbloquea la membresía del Rebound Therapy Institute, las conversaciones de afiliación y un ámbito clínico defendible para trabajo de neurodivergencia. Sin él, Moon Spot sigue siendo un espacio bien intencionado; con él, Moon Spot se convierte en el primer centro certificado de terapia de rebote en Latinoamérica — una ventaja posicional que ningún competidor podrá igualar en los próximos 24 meses.</span>
+    </p>
+  </div>
+
+  <div class="callout warn">
+    <h4>
+      <span class="en">Honest Risks</span>
+      <span class="es">Riesgos Honestos</span>
+    </h4>
+    <p>
+      <span class="en">Sensory integration evidence is mixed — marketing must avoid therapeutic overclaim. Clinical sessions require medical screening and a medical director relationship. Certification as a training center is slow (6–18 months of negotiation). Grant cycles operate yearly, not on Moon Spot's preferred cadence. The psychologist's scope must stay within Mexican psychology licensing requirements (cédula profesional); rebound practitioner is an instructor role, not a therapy-practice expansion.</span>
+      <span class="es">La evidencia en integración sensorial es mixta — el marketing debe evitar la sobrepromesa terapéutica. Las sesiones clínicas requieren tamizaje médico y relación con un director médico. La certificación como centro de formación es lenta (6–18 meses de negociación). Los ciclos de grants operan anualmente, no con la cadencia preferida por Moon Spot. El ámbito de la psicóloga debe mantenerse dentro de los requisitos de cédula profesional mexicana; practicante de rebote es un rol de instructor, no una expansión de la práctica terapéutica.</span>
+    </p>
+  </div>
+</section>
+
+<section class="sources">
+  <h3>
+    <span class="en">Sources cited</span>
+    <span class="es">Fuentes citadas</span>
+  </h3>
+  <ul>
+    <li><a href="https://www.reboundtherapy.org/" target="_blank">ReboundTherapy.org — The Official Body for Rebound Therapy (UK, founded 1972)</a></li>
+    <li><a href="https://www.reboundtherapy.org/history" target="_blank">History of Rebound Therapy (Eddy Anderson, 1969)</a></li>
+    <li><a href="https://www.reboundtherapy.org/courses/onlineandextn" target="_blank">Rebound Therapy online courses and extension workshops</a></li>
+    <li><a href="https://www.reboundtherapy.org/courses/open/" target="_blank">Open Rebound Therapy courses (Winstrada grades 1–3)</a></li>
+    <li><a href="https://www.reboundtherapy.org/rti" target="_blank">Rebound Therapy Institute (RTI) international network</a></li>
+    <li><a href="https://www.reboundtherapyusa.com/training-courses" target="_blank">Rebound Therapy USA — Training Courses</a></li>
+    <li><a href="https://www.therabounce.com/reboundtherapy" target="_blank">TheraBounce Inc. — Therapeutic Trampolining (USA)</a></li>
+    <li><a href="https://www.freestyletrampolineassociation.com/rebound-therapy" target="_blank">Freestyle Trampoline Association — Rebound Therapy</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11139745/" target="_blank">Core stabilization vs rebound therapy in cerebral palsy (2024)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/35363345/" target="_blank">Trampoline-based SSC exercises in Down syndrome RCT (2022)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710923/" target="_blank">Rebound therapy vs weight-supported exercise in Parkinson's (2019)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10553300/" target="_blank">Systematic review: rebound exercise in neurological disorders (2023)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11296216/" target="_blank">Rebound exercises in rehabilitation: scoping review (2024)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30865143/" target="_blank">Adaptive bungee trampoline for cerebral palsy single-subject study</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/23770889/" target="_blank">Trampoline intervention on motor performance in intellectual disabilities</a></li>
+    <li><a href="https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-019-6875-1" target="_blank">Trampoline-Mind mindfulness-augmented program cluster RCT (Germany, 2019)</a></li>
+    <li><a href="https://www.euda.europa.eu/best-practice/xchange/trampoline-selective-prevention-programme-prevent-substance-use-disorders-children-vulnerable-families_en" target="_blank">EUDA evidence recognition for Trampoline program</a></li>
+    <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/nhs.70004" target="_blank">Feasibility of rebound exercise in older adults with neurological disorders (2024)</a></li>
+    <li><a href="https://www.adta.org/" target="_blank">American Dance Therapy Association (ADTA)</a></li>
+    <li><a href="https://www.adta.org/assets/docs/DMT-with-Autism.pdf" target="_blank">ADTA — DMT with Autism</a></li>
+    <li><a href="https://link.springer.com/article/10.1007/s10465-014-9179-0" target="_blank">DMT as intervention for children with ASD (AJDT)</a></li>
+    <li><a href="https://markmorrisdancegroup.org/community/dance-for-pd/" target="_blank">Mark Morris Dance Group — Dance for PD</a></li>
+    <li><a href="https://markmorrisdancegroup.org/community/pd/dance-for-pd-teacher-training/" target="_blank">Dance for PD Teacher Training</a></li>
+    <li><a href="https://www.bmcassociation.org/" target="_blank">Body-Mind Centering Association</a></li>
+    <li><a href="https://www.bodymindcentering.com/programs/" target="_blank">School for Body-Mind Centering — programs</a></li>
+    <li><a href="https://movimientoatlas.com/en/practitioner-program/" target="_blank">BMC Practitioner Program (Mexico-linked)</a></li>
+    <li><a href="https://www.healthroughdance.com/" target="_blank">Heal Through Dance — Ecstatic Dance facilitator training</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8276649/" target="_blank">Somatic Experiencing effectiveness scoping review</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4316402/" target="_blank">Somatic Experiencing: interoception and proprioception in trauma therapy</a></li>
+    <li><a href="https://welldoing.org/article/how-parkour-protect-mental-health" target="_blank">How Parkour Protects Mental Health (Well Doing)</a></li>
+    <li><a href="https://parkour.uk/mental-health-advice/" target="_blank">Parkour UK — Mental Health & Wellbeing</a></li>
+    <li><a href="https://www.skyzone.com/programs/sensory-hours/" target="_blank">Sky Zone — Sensory-Friendly Hours</a></li>
+    <li><a href="https://autismsocietymd.org/resources/sensory-friendly-activities-events-businesses/" target="_blank">Autism Society of Maryland — Sensory-Friendly Activities</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12190000/" target="_blank">Embodied interventions on adolescents' flow experience (2025)</a></li>
+    <li><a href="https://www.mdpi.com/2227-9032/13/17/2230" target="_blank">Embodied Mindfulness Through Movement — dance-based scoping review</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK581602/" target="_blank">SenITA RCT — Sensory integration for autism (UK)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10955541/" target="_blank">Sensory integration therapy effectiveness in children — review</a></li>
+    <li><a href="https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2025.1720179/full" target="_blank">Systematic review of sensory-based interventions (2015–2024)</a></li>
+    <li><a href="https://cancerrehabpt.com/blog/rebounder-workout/" target="_blank">Rebounder workout for the lymphatic system — cancer rehab</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7988887/" target="_blank">Rehabilitation and exercise recommendations in oncology guidelines</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Rebound_exercise" target="_blank">Rebound exercise — Wikipedia (NASA 1980 study context)</a></li>
+    <li><a href="https://teleton.org/neurodiversidad-y-autismo/" target="_blank">Teletón México — Neurodiversidad y autismo</a></li>
+    <li><a href="https://hablemosdeneurodiversidad.com/quienes-somos" target="_blank">Hablemos de Neurodiversidad (Mexico)</a></li>
+    <li><a href="https://www.alsea.net/convocatoria-proyectos.html" target="_blank">Fundación Alsea — Convocatoria 2026</a></li>
+    <li><a href="https://eca.state.gov/gallery/sports-grant-provides-disability-skills-training-coaches-mexico" target="_blank">US Bureau of Educational and Cultural Affairs — Sports Disability Grant (Mexico)</a></li>
+    <li><a href="https://ened.conade.gob.mx/" target="_blank">Escuela Nacional de Entrenadores Deportivos (CONADE)</a></li>
+    <li><a href="https://www.acefitness.org/continuing-education/course/4a5xv6yyw/special-olympics-inclusive-fitness-training/" target="_blank">ACE × Special Olympics Inclusive Fitness Training</a></li>
+    <li><a href="https://www.olympics.com/ioc/international-gymnastics-federation" target="_blank">FIG para-gymnastics recognition (October 2024)</a></li>
+    <li><a href="https://www.tandfonline.com/doi/full/10.1080/09687599.2025.2479557" target="_blank">Inclusion at UNAM — university students with disabilities (2025)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5618883/" target="_blank">Intellectual developmental disorders in Mexico — policy call (PMC)</a></li>
+  </ul>
+</section>
+
+<footer class="credits">
+  <span class="en">Scenius Lab AC · Moon Spot Programming Intelligence · Research snapshot · April 2026</span>
+  <span class="es">Scenius Lab AC · Inteligencia de Programación Moon Spot · Snapshot de investigación · Abril 2026</span>
+</footer>
+
+</div>
+
+<script>
+  // Language toggle
+  const langButtons = document.querySelectorAll('.lang-toggle button');
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      langButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const lang = btn.dataset.lang;
+      document.body.classList.toggle('lang-es', lang === 'es');
+      document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
+      renderCards(currentFilter);
+      renderEvidence();
+    });
+  });
+
+  // Tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+      window.scrollTo({ top: document.querySelector('nav.tabs').offsetTop - 10, behavior: 'smooth' });
+    });
+  });
+
+  // Program data (bilingual)
+  const programs = [
+    {
+      en: { name: "Rebound Therapy (UK, founded 1972)", place: "UK · 50+ countries", desc: "Eddy Anderson's foundational method for trampoline-based therapeutic exercise for disability and special needs. CPD-accredited practitioner course (20 CPD points). Winstrada grades 1–3 covered in the core course; Rebound Plus extends to grade 8." },
+      es: { name: "Rebound Therapy (Reino Unido, fundada 1972)", place: "Reino Unido · 50+ países", desc: "El método fundacional de Eddy Anderson para el ejercicio terapéutico con trampolín en discapacidad y necesidades especiales. Curso de practicante acreditado CPD (20 puntos CPD). Grados Winstrada 1–3 en el curso central; Rebound Plus extiende hasta grado 8." },
+      category: "cat-clinical", evidence: "strong", fit: 95
+    },
+    {
+      en: { name: "TheraBounce Therapeutic Trampolining", place: "USA", desc: "ReboundTherapy.org-accredited US provider. Combines rebound principles with OT, PT, and SLP goals. Operates as both a clinic and a training center — a viable North American precedent for Moon Spot." },
+      es: { name: "TheraBounce Trampolín Terapéutico", place: "EE.UU.", desc: "Proveedor estadounidense acreditado por ReboundTherapy.org. Combina principios de rebote con objetivos de TO, fisioterapia y fonoaudiología. Opera como clínica y centro de formación — precedente norteamericano viable para Moon Spot." },
+      category: "cat-clinical", evidence: "moderate", fit: 78
+    },
+    {
+      en: { name: "Trampoline-Mind (Germany)", place: "Germany · EUDA-recognized", desc: "Nine-module mindfulness-augmented group program for 8–12 year olds from substance-involved families. 30 minutes of mindfulness per module. Cluster-randomized trial (N=420) published 2019. Best replication template for a neurodivergent-adapted Mexican cohort." },
+      es: { name: "Trampoline-Mind (Alemania)", place: "Alemania · reconocido por EUDA", desc: "Programa grupal de nueve módulos aumentado con mindfulness para niños de 8–12 años de familias con consumo de sustancias. 30 minutos de mindfulness por módulo. Ensayo aleatorizado por conglomerados (N=420) publicado en 2019. La mejor plantilla de replicación para una cohorte mexicana adaptada a la neurodivergencia." },
+      category: "cat-prevention", evidence: "strong", fit: 92
+    },
+    {
+      en: { name: "Dance for PD (Mark Morris)", place: "Brooklyn · 30 countries", desc: "Research-backed dance program for people with Parkinson's. 2,500+ teachers trained since 2007, active affiliate in Mexico. Bilingual classes available. Direct fit for the psychologist-dance-educator profile." },
+      es: { name: "Dance for PD (Mark Morris)", place: "Brooklyn · 30 países", desc: "Programa de danza respaldado por investigación para personas con Parkinson. Más de 2,500 docentes formados desde 2007, afiliado activo en México. Clases bilingües disponibles. Ajuste directo con el perfil psicóloga-educadora en danza." },
+      category: "cat-dance", evidence: "strong", fit: 90
+    },
+    {
+      en: { name: "ADTA Dance-Movement Therapy", place: "USA · 1966 onwards", desc: "The US credential body for dance/movement therapy. Offers R-DMT and BC-DMT designations. ADTA's Disability Access Affinity Group provides neurodivergent-affirming frameworks." },
+      es: { name: "ADTA Terapia de Danza-Movimiento", place: "EE.UU. · desde 1966", desc: "El organismo credencializador estadounidense de terapia de danza/movimiento. Ofrece designaciones R-DMT y BC-DMT. El Disability Access Affinity Group de ADTA provee marcos afirmativos de la neurodivergencia." },
+      category: "cat-dance", evidence: "moderate", fit: 85
+    },
+    {
+      en: { name: "Body-Mind Centering", place: "15+ licensed orgs globally", desc: "Somatic movement education method. Mexico-linked Movimiento Atlas practitioner program. 500-hour certification pathway. Deep but slow credential." },
+      es: { name: "Body-Mind Centering", place: "15+ organizaciones licenciadas globalmente", desc: "Método de educación somática del movimiento. Programa de practicante Movimiento Atlas vinculado con México. Ruta de certificación de 500 horas. Credencial profunda pero lenta." },
+      category: "cat-dance", evidence: "emerging", fit: 70
+    },
+    {
+      en: { name: "Feldenkrais Method", place: "Global · active in Mexico", desc: "Somatic movement re-education framework. Feldenkrais practitioners exist in CDMX. Complementary to DMT and rebound for nervous-system down-regulation." },
+      es: { name: "Método Feldenkrais", place: "Global · activo en México", desc: "Marco de reeducación somática del movimiento. Existen practicantes Feldenkrais en CDMX. Complementario a DMT y rebote para desregulación descendente del sistema nervioso." },
+      category: "cat-dance", evidence: "moderate", fit: 68
+    },
+    {
+      en: { name: "Free Your Instinct (Parkour MH)", place: "Bristol, UK", desc: "Charity delivering structured parkour training for mental health, co-facilitated with mental health professionals. Closest precedent for a physical-movement program co-led by a psychologist." },
+      es: { name: "Free Your Instinct (Parkour y salud mental)", place: "Bristol, Reino Unido", desc: "ONG que entrega entrenamiento estructurado de parkour para salud mental, cofacilitado con profesionales de salud mental. Precedente más cercano para un programa de movimiento físico coliderado por una psicóloga." },
+      category: "cat-community", evidence: "emerging", fit: 82
+    },
+    {
+      en: { name: "Sky Zone Sensory-Friendly Hours", place: "USA nationwide", desc: "Weekly low-stimulus hour at Sky Zone parks. Reduced music, dimmer lighting, smaller crowds. Trains staff in sensory-awareness. The simplest, highest-return format to adopt immediately." },
+      es: { name: "Sky Zone Sensory-Friendly Hours", place: "EE.UU. nacional", desc: "Hora semanal de baja estimulación en los parques Sky Zone. Música reducida, iluminación tenue, menor aforo. Capacita al staff en conciencia sensorial. El formato más sencillo y de mayor retorno para adoptar de inmediato." },
+      category: "cat-community", evidence: "moderate", fit: 88
+    },
+    {
+      en: { name: "Autism-friendly jump parks (Rise for Autism)", place: "Maryland, USA", desc: "Event-based sensory jump programs for families. Monthly cadence. Builds trust with neurodivergent families before funneling into clinical services." },
+      es: { name: "Parques de salto autism-friendly (Rise for Autism)", place: "Maryland, EE.UU.", desc: "Programas de salto sensorial basados en eventos para familias. Cadencia mensual. Construye confianza con familias neurodivergentes antes de canalizar hacia servicios clínicos." },
+      category: "cat-community", evidence: "moderate", fit: 80
+    },
+    {
+      en: { name: "Ecstatic Dance Mexico community", place: "Sayulita, CDMX, Tulum", desc: "Robust ecstatic dance circuit in Mexico. Facilitator training available through Heal Through Dance. Natural partner for Moon Flow-style blended events." },
+      es: { name: "Comunidad de Danza Extática México", place: "Sayulita, CDMX, Tulum", desc: "Circuito robusto de danza extática en México. Formación de facilitadores disponible vía Heal Through Dance. Aliado natural para eventos mezclados estilo Moon Flow." },
+      category: "cat-community", evidence: "emerging", fit: 72
+    },
+    {
+      en: { name: "FIG Para-Gymnastics (incl. trampoline)", place: "International · October 2024", desc: "FIG Congress voted October 2024 to formalize para-gymnastics, integrating adaptive formats across disciplines including trampoline. Opens a future pathway to international adaptive competitions." },
+      es: { name: "FIG Paragimnasia (incl. trampolín)", place: "Internacional · octubre 2024", desc: "El Congreso FIG votó en octubre de 2024 formalizar la paragimnasia, integrando formatos adaptados a través de las disciplinas incluyendo trampolín. Abre una ruta futura hacia competencias adaptadas internacionales." },
+      category: "cat-cert", evidence: "moderate", fit: 65
+    },
+    {
+      en: { name: "Special Olympics Inclusive Fitness", place: "Global · ACE-delivered", desc: "Short online course via ACE Fitness. Quickest credential win. Unlocks Special Olympics event collaboration opportunities." },
+      es: { name: "Special Olympics Inclusive Fitness", place: "Global · impartido por ACE", desc: "Curso corto en línea vía ACE Fitness. La victoria de credencial más rápida. Desbloquea oportunidades de colaboración en eventos Special Olympics." },
+      category: "cat-cert", evidence: "moderate", fit: 75
+    },
+    {
+      en: { name: "Fundación Teletón CRIT", place: "Mexico · national", desc: "National rehabilitation network. Actively expanding neurodiversity programming. Highest-leverage Mexican institutional partner for referrals, research, and brand credibility." },
+      es: { name: "Fundación Teletón CRIT", place: "México · nacional", desc: "Red nacional de rehabilitación. Expande activamente la programación de neurodiversidad. El aliado institucional mexicano de mayor apalancamiento para referencias, investigación y credibilidad de marca." },
+      category: "cat-clinical", evidence: "strong", fit: 86
+    }
+  ];
+
+  // Evidence cards data
+  const evidenceCards = [
+    {
+      category: "cat-clinical",
+      en: { cat: "CEREBRAL PALSY", ev: "RCT · 2024", title: "Core stabilization vs rebound therapy in spastic hemiplegic CP", meta: "N=52 · ages 5–8 · 12 weeks · PMC11139745", desc: "Both interventions improved balance significantly; core stability slightly outperformed rebound on balance stability indices. Supports rebound as a credible adjunct, not a solo solution." },
+      es: { cat: "PARÁLISIS CEREBRAL", ev: "ECA · 2024", title: "Estabilización central vs terapia de rebote en PC hemipléjica espástica", meta: "N=52 · edades 5–8 · 12 semanas · PMC11139745", desc: "Ambas intervenciones mejoraron el equilibrio significativamente; estabilización central superó levemente al rebote en índices de estabilidad. Respalda el rebote como adjunto creíble, no solución única." },
+      tagClass: "cat-clinical", evClass: "ev-strong"
+    },
+    {
+      category: "cat-clinical",
+      en: { cat: "DOWN SYNDROME", ev: "RCT · 2022", title: "Trampoline stretch-shortening cycle training for DS children", meta: "N=32 · ages 7–9 · 12 weeks · PubMed 35363345", desc: "Adding 15-minute trampoline SSC sessions twice weekly to standard physiotherapy produced measurable gains in muscle strength and postural control." },
+      es: { cat: "SÍNDROME DE DOWN", ev: "ECA · 2022", title: "Entrenamiento ciclo estiramiento-acortamiento en trampolín para niños con SD", meta: "N=32 · edades 7–9 · 12 semanas · PubMed 35363345", desc: "Añadir sesiones de 15 min de SSC en trampolín dos veces por semana a la fisioterapia estándar produjo ganancias medibles en fuerza muscular y control postural." },
+      tagClass: "cat-clinical", evClass: "ev-strong"
+    },
+    {
+      category: "cat-clinical",
+      en: { cat: "PARKINSON'S", ev: "Comparative · 2019", title: "Rebound therapy vs weight-supported exercise in PD", meta: "8 weeks · PMC6710923", desc: "Both groups improved; rebound showed greater gains in range of motion, proprioception, and quality of life. Feasibility study (2024) showed no adverse events in community-dwelling older adults." },
+      es: { cat: "PARKINSON", ev: "Comparativo · 2019", title: "Terapia de rebote vs ejercicio con apoyo de peso en Parkinson", meta: "8 semanas · PMC6710923", desc: "Ambos grupos mejoraron; el rebote mostró mayores ganancias en rango de movimiento, propiocepción y calidad de vida. Estudio de factibilidad (2024) no mostró eventos adversos en adultos mayores residentes en comunidad." },
+      tagClass: "cat-clinical", evClass: "ev-moderate"
+    },
+    {
+      category: "cat-prevention",
+      en: { cat: "MENTAL HEALTH PREVENTION", ev: "Cluster RCT · 2019", title: "Trampoline-Mind mindfulness-augmented group for children from substance-involved families", meta: "Germany · ages 8–12 · N=420 · BMC Public Health", desc: "Nine-session modular program adds 30 min of mindfulness per module. Recognized by EUDA as evidence-based selective prevention. Strong template for a neurodivergent-adapted version." },
+      es: { cat: "PREVENCIÓN SALUD MENTAL", ev: "ECA por conglomerados · 2019", title: "Trampoline-Mind grupo aumentado con mindfulness para niños de familias con consumo", meta: "Alemania · edades 8–12 · N=420 · BMC Public Health", desc: "Programa modular de nueve sesiones añade 30 min de mindfulness por módulo. Reconocido por EUDA como prevención selectiva basada en evidencia. Plantilla fuerte para una versión adaptada a neurodivergencia." },
+      tagClass: "cat-prevention", evClass: "ev-strong"
+    },
+    {
+      category: "cat-clinical",
+      en: { cat: "NEURO (GENERAL)", ev: "Systematic review · 2023", title: "Rebound exercise for balance and mobility in neurological disorders", meta: "PLOS One · PMC10553300", desc: "Mobility improved significantly (TUG test ~6 s faster); balance improvements pooled non-significant. Confirms safety and motivation advantages." },
+      es: { cat: "NEURO (GENERAL)", ev: "Revisión sistemática · 2023", title: "Ejercicio de rebote para equilibrio y movilidad en trastornos neurológicos", meta: "PLOS One · PMC10553300", desc: "La movilidad mejoró significativamente (TUG ~6 s más rápido); las mejoras en equilibrio agrupadas no fueron significativas. Confirma ventajas de seguridad y motivación." },
+      tagClass: "cat-clinical", evClass: "ev-moderate"
+    },
+    {
+      category: "cat-clinical",
+      en: { cat: "DCD", ev: "RCT", title: "Trampoline exercises in developmental coordination disorder", meta: "Sulaiman & Baig", desc: "Targeted coordination program improved motor performance measures vs controls. Useful framing for Moon Spot's \"clumsy kids\" community track." },
+      es: { cat: "TDC", ev: "ECA", title: "Ejercicios de trampolín en trastorno del desarrollo de la coordinación", meta: "Sulaiman & Baig", desc: "Programa dirigido de coordinación mejoró medidas de desempeño motor vs controles. Encuadre útil para la vertiente comunitaria de \"niños con dispraxia\" de Moon Spot." },
+      tagClass: "cat-clinical", evClass: "ev-moderate"
+    },
+    {
+      category: "cat-dance",
+      en: { cat: "AUTISM · DMT", ev: "Review", title: "Dance/Movement Therapy for autism spectrum disorders", meta: "ADTA · Springer AJDT", desc: "Creative movement shown feasible and beneficial for social connection, emotional regulation, and non-verbal communication. Cited in \"Fixing the Mirrors\" feasibility study." },
+      es: { cat: "AUTISMO · DMT", ev: "Revisión", title: "Terapia de Danza/Movimiento para trastornos del espectro autista", meta: "ADTA · Springer AJDT", desc: "El movimiento creativo se ha mostrado viable y benéfico para conexión social, regulación emocional y comunicación no verbal. Citado en el estudio de factibilidad \"Fixing the Mirrors\"." },
+      tagClass: "cat-dance", evClass: "ev-moderate"
+    },
+    {
+      category: "cat-clinical",
+      en: { cat: "SENSORY INTEGRATION", ev: "Mixed · SenITA RCT 2022", title: "Sensory integration vs usual care for autism", meta: "UK · pragmatic RCT · NBK581602", desc: "Did not demonstrate benefit above usual care for global outcomes, though individualized goals improved. Important caveat for marketing claims: frame trampoline as regulation + joy, not as \"autism treatment.\"" },
+      es: { cat: "INTEGRACIÓN SENSORIAL", ev: "Mixto · ECA SenITA 2022", title: "Integración sensorial vs cuidado usual para autismo", meta: "Reino Unido · ECA pragmático · NBK581602", desc: "No demostró beneficio sobre el cuidado usual para resultados globales, aunque los objetivos individualizados mejoraron. Advertencia importante para el marketing: encuadrar el trampolín como regulación + alegría, no como \"tratamiento de autismo\"." },
+      tagClass: "cat-clinical", evClass: "ev-emerging"
+    }
+  ];
+
+  const grid = document.getElementById('programGrid');
+  const evidenceGrid = document.getElementById('evidenceGrid');
+  let currentFilter = 'all';
+
+  function getLang() {
+    return document.body.classList.contains('lang-es') ? 'es' : 'en';
+  }
+
+  function categoryLabel(cat) {
+    const lang = getLang();
+    const map = {
+      en: {
+        'cat-clinical': 'CLINICAL', 'cat-prevention': 'PREVENTION',
+        'cat-dance': 'DANCE/SOMATIC', 'cat-community': 'COMMUNITY',
+        'cat-cert': 'CERTIFICATION', 'cat-research': 'RESEARCH'
+      },
+      es: {
+        'cat-clinical': 'CLÍNICO', 'cat-prevention': 'PREVENCIÓN',
+        'cat-dance': 'DANZA/SOMÁTICO', 'cat-community': 'COMUNIDAD',
+        'cat-cert': 'CERTIFICACIÓN', 'cat-research': 'INVESTIGACIÓN'
+      }
+    };
+    return map[lang][cat] || 'PROGRAM';
+  }
+
+  function evidenceLabel(ev) {
+    const lang = getLang();
+    const map = {
+      en: { strong: 'STRONG EVIDENCE', moderate: 'MODERATE', emerging: 'EMERGING' },
+      es: { strong: 'EVIDENCIA FUERTE', moderate: 'MODERADA', emerging: 'EMERGENTE' }
+    };
+    return map[lang][ev];
+  }
+
+  function fitLabel() {
+    return getLang() === 'es' ? 'Ajuste con psicóloga' : 'Psychologist fit';
+  }
+
+  function renderCards(filter = 'all') {
+    currentFilter = filter;
+    const lang = getLang();
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? programs : programs.filter(p => p.category === filter);
+    filtered.forEach(p => {
+      const data = p[lang];
+      const evClass = p.evidence === 'strong' ? 'ev-strong' : (p.evidence === 'moderate' ? 'ev-moderate' : 'ev-emerging');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="tag-row">
+          <span class="tag ${p.category}">${categoryLabel(p.category)}</span>
+          <span class="tag ${evClass}">${evidenceLabel(p.evidence)}</span>
+        </div>
+        <h4>${data.name}</h4>
+        <div class="meta">${data.place}</div>
+        <p>${data.desc}</p>
+        <div class="fit">
+          <span class="fit-label">${fitLabel()}</span>
+          <div class="fit-bar"><div class="fit-fill" style="width:${p.fit}%"></div></div>
+          <span class="fit-score">${p.fit}/100</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderEvidence() {
+    const lang = getLang();
+    evidenceGrid.innerHTML = '';
+    evidenceCards.forEach(e => {
+      const data = e[lang];
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="tag-row">
+          <span class="tag ${e.tagClass}">${data.cat}</span>
+          <span class="tag ${e.evClass}">${data.ev}</span>
+        </div>
+        <h4>${data.title}</h4>
+        <div class="meta">${data.meta}</div>
+        <p>${data.desc}</p>
+      `;
+      evidenceGrid.appendChild(card);
+    });
+  }
+
+  // Filters
+  document.querySelectorAll('#filters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderCards(chip.dataset.filter);
+    });
+  });
+
+  renderCards();
+  renderEvidence();
+</script>
+</body>
+</html>

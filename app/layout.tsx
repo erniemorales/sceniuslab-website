@@ -79,7 +79,7 @@ const jsonLd = {
     "Mixcoac",
     "Noche Buena",
   ],
-  priceRange: "$150-375 MXN",
+  priceRange: "$$",
 };
 
 export default function RootLayout({

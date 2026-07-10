@@ -86,9 +86,6 @@ export default function DisciplinesPreview({ disciplines }: { disciplines: Disci
                   {d.description}
                 </p>
 
-                {/* Price */}
-                <p className="text-xs text-gray-500 mb-3">Desde {d.priceRange}</p>
-
                 {/* Tag + CTA */}
                 <div className="flex items-center justify-between">
                   <span className={`text-xs font-mono px-3 py-1 rounded-full ${d.tagBgClass} ${d.tagTextClass}`}>
