@@ -95,10 +95,13 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-gray-600">
-            2026 Scenius Lab AC. Asociacion Civil. CDMX, Mexico.
+            © 2026 {SITE.name} (asociación civil), operador de Moon Spot MX. Ciudad de México.
           </p>
-          <p className="text-xs text-gray-700">
-            RFC: SLA250224E78
+          <p className="text-xs text-gray-600 text-center md:text-right">
+            RFC: {SITE.rfc} · Tel. <a href={`tel:${SITE.whatsapp}`} className="hover:text-gray-300">{SITE.whatsappLegible}</a> ·{" "}
+            <a href={SITE.privacyUrl} className="hover:text-gray-300 underline">Aviso de privacidad</a> ·{" "}
+            <a href={SITE.termsUrl} className="hover:text-gray-300 underline">Términos</a> ·{" "}
+            <a href={SITE.dataDeletionUrl} className="hover:text-gray-300 underline">Eliminar mis datos</a>
           </p>
         </div>
       </div>

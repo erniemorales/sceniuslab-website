@@ -1,10 +1,18 @@
 // Site-wide constants
 
+// Datos legales: deben coincidir con lo registrado en Meta para la verificación del negocio (3-dic-2026).
+// El nombre legal va exacto como «Scenius Lab A.C.». El domicilio se decide con el documento que se suba a Meta.
 export const SITE = {
-  name: "Scenius Lab AC",
+  name: "Scenius Lab A.C.",
+  rfc: "SLA250224E78",
   url: "https://sceniuslab.com",
   email: "contact@sceniuslab.com",
-  whatsapp: "+525512345678",
+  // Número real de WhatsApp (el de Moon Spot y el registrado en Meta); antes había un número de ejemplo.
+  whatsapp: "+525636026093",
+  whatsappLegible: "+52 56 3602 6093",
+  privacyUrl: "https://moonspotmx.com/privacidad",
+  termsUrl: "https://moonspotmx.com/terminos",
+  dataDeletionUrl: "https://moonspotmx.com/eliminar-datos",
   moonspotUrl: "https://moonspotmx.com",
   address: "General Manuel Rincon 103, Col. Gral. Pedro Maria Anaya, Benito Juarez, CDMX, 03340",
   instagram: "https://instagram.com/sceniuslab",

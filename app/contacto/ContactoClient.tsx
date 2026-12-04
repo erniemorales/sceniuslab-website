@@ -127,7 +127,7 @@ export default function ContactoClient() {
                     className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    {SITE.whatsapp}
+                    {SITE.whatsappLegible}
                   </a>
                 </div>
               </GlowCard>

@@ -26,7 +26,7 @@ const values = [
 const timeline = [
   { year: "2024", event: "Nace la idea de Scenius Lab como comunidad de movimiento en CDMX" },
   { year: "2024", event: "Se establece Moon Spot como espacio fisico de 400m2 en Benito Juarez" },
-  { year: "2025", event: "Scenius Lab AC se constituye como asociacion civil (RFC: SLA250224E78)" },
+  { year: "2025", event: "Scenius Lab A.C. se constituye como asociacion civil (RFC: SLA250224E78)" },
   { year: "2025", event: "Primeras clases regulares: parkour, danza aerea, trampolin" },
   { year: "2025", event: "Primer jam abierto con mas de 80 asistentes" },
   { year: "2026", event: "Expansion a 7 disciplinas y lanzamiento de programa de certificaciones" },

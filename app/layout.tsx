@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Moon Spot",
     "Scenius Lab",
   ],
-  authors: [{ name: "Scenius Lab AC" }],
+  authors: [{ name: "Scenius Lab A.C." }],
   openGraph: {
     type: "website",
     locale: "es_MX",
@@ -51,11 +51,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SportsActivityLocation",
-  name: "Scenius Lab AC",
+  name: "Scenius Lab A.C.",
   description:
     "Comunidad de artes corporales y cultura del movimiento en CDMX. Parkour, danza aerea, trampolin, breaking, yoga, pilates, salsa y cumbia.",
   url: "https://sceniuslab.com",
-  telephone: "+525512345678",
+  telephone: "+525636026093",
   email: "contact@sceniuslab.com",
   address: {
     "@type": "PostalAddress",
