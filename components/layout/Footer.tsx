@@ -94,10 +94,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-600">
-            2026 Scenius Lab AC. Asociacion Civil. CDMX, Mexico.
+          <p className="text-xs text-gray-400">
+            Razon social: <strong>SCENIUS LAB AC</strong> (Asociacion Civil). Ciudad de Mexico, Mexico. Tel. +52 56 3602 6093
           </p>
-          <p className="text-xs text-gray-700">
+          <p className="text-xs text-gray-400">
             RFC: SLA250224E78
           </p>
         </div>
